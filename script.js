@@ -12,7 +12,13 @@
   /* ===== CONFIGURA AQUÍ =====
      WHATSAPP: tu número con código de país, sin signos (ej. '50370001234').
      Archivos junto a index.html: hero-pc.mp4, hero.mp4, foto1.jpg..foto3.jpg,
-     jabon1.jpg..jabon6.jpg (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos). */
+     jabon1.jpg..jabon6.jpg (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos).
+
+     GIFT SETS AUTOMÁTICOS: cada foto gift1, gift2, gift3, gift4... que pongas
+     junto a index.html crea un gift set sola. Acepta .jpeg, .jpg, .png y .webp.
+     Opcional gift1-2.jpeg y gift1-3.jpeg para tener galería en ese regalo.
+     Los números pueden saltarse hasta 2 (gift5 y gift8 funcionan), pero si
+     hay 3 vacíos seguidos deja de buscar. */
   var WHATSAPP = '';
   var products = [
     { id: 'lavanda', name: 'Lavender & oat', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: false, desc: 'Gentle cold-process bar with oats and lavender.' },
@@ -20,9 +26,22 @@
     { id: 'carbon', name: 'Charcoal & mint', price: 5, color: '#9aa8a2', cat: 'face', isNew: false, desc: 'Deep-cleansing bar with activated charcoal.' },
     { id: 'rosa', name: 'Rose & clay', price: 5, color: '#f0b9b0', cat: 'face', isNew: true, desc: 'Soft rose clay for sensitive skin.' },
     { id: 'cafe', name: 'Coffee & cinnamon', price: 4.75, color: '#b58f73', cat: 'body', isNew: false, desc: 'Exfoliating bar with ground coffee.' },
-    { id: 'sabila', name: 'Aloe & cucumber', price: 4.5, color: '#b8d8c3', cat: 'face', isNew: false, desc: 'Fresh and hydrating, made with aloe vera.' },
-    { id: 'set3', name: 'Trio gift set', price: 12, color: '#d9c7ee', cat: 'sets', isNew: false, desc: 'Three of our favorite bars in a gift box.' }
+    { id: 'sabila', name: 'Aloe & cucumber', price: 4.5, color: '#b8d8c3', cat: 'face', isNew: false, desc: 'Fresh and hydrating, made with aloe vera.' }
   ];
+
+  /* Datos de los gift sets. Es OPCIONAL: si una foto no tiene línea aquí,
+     sale como "Gift set N" con el precio y descripción por defecto.
+     Para darle nombre y precio a un regalo nuevo, agrega una línea con su número. */
+  var GIFT_DEFAULT = { price: 15, color: '#d9c7ee', desc: 'A handmade gift set with our soaps.' };
+  var GIFT_INFO = {
+    1: { name: 'Trio gift set', price: 12, desc: 'Three of our favorite bars in a gift box.' },
+    2: { name: 'Relax gift set', price: 15, desc: 'Soaps and treats in a cozy gift basket.' },
+    3: { name: 'Sweet gift box', price: 18, isNew: true, desc: 'Handmade soaps, body lotion and chocolates in a pink box.' }
+  };
+  var GIFT_EXT = ['jpeg', 'jpg', 'png', 'webp'];
+  var GIFT_MAX_MISSES = 3, GIFT_LIMIT = 100;
+  var giftsReady = false;
+
   products.forEach(function (p, i) { p.order = i; p.imgs = []; });
   var TITLES = { all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets' };
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
@@ -71,14 +90,16 @@
   }
   function renderCart() {
     var box = $('#cart');
-    cart = cart.filter(function (x) { return find(x.id); });
-    if (!cart.length) {
+    /* Los gift sets se cargan después; hasta entonces no se borra nada del carrito */
+    var shown = cart.filter(function (x) { return find(x.id); });
+    if (giftsReady) cart = shown;
+    if (!shown.length) {
       box.className = 'cart';
       box.innerHTML = '<h1>Your cart</h1><p>Your cart is empty.</p><a class="btn" href="#/shop/all">Continue shopping</a>';
       return;
     }
     box.className = 'cart has-items';
-    box.innerHTML = '<div class="cart-full"><h1>Your cart</h1><ul class="cart-list">' + cart.map(function (x) {
+    box.innerHTML = '<div class="cart-full"><h1>Your cart</h1><ul class="cart-list">' + shown.map(function (x) {
       var p = find(x.id);
       return '<li class="cart-row" data-id="' + esc(p.id) + '"><a class="cart-thumb" href="#/product/' + esc(p.id) + '">' + inner(p) + '</a>' +
         '<div class="cart-info"><a href="#/product/' + esc(p.id) + '">' + esc(p.name) + '</a><small>' + money(p.price) + '</small></div>' +
@@ -94,7 +115,7 @@
     var a = b.dataset.a;
     if (a === 'pay') {
       if (!WHATSAPP) { $('#cartMsg').textContent = 'Set your WhatsApp number in script.js (WHATSAPP variable).'; return; }
-      var txt = 'Hello, I would like to order:\n' + cart.map(function (x) { var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')'; }).join('\n') + '\nTotal: ' + money(total());
+      var txt = 'Hello, I would like to order:\n' + cart.filter(function (x) { return find(x.id); }).map(function (x) { var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')'; }).join('\n') + '\nTotal: ' + money(total());
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
       return;
     }
@@ -196,12 +217,59 @@
   window.addEventListener('hashchange', route);
 
   save(); route();
-  /* Cargar fotos de los jabones si existen */
+
+  /* Cargar fotos de los jabones si existen.
+     jabon1, jabon2, ... en .jpeg, .jpg, .png o .webp (la foto "jabon.jpeg" sin número
+     cuenta como jabon1). Opcional jabon1-2.jpeg y jabon1-3.jpeg para galería. */
+  var SOAP_EXT = ['jpeg', 'jpg', 'png', 'webp'];
+  function findSoap(n) {
+    var bases = n === 1 ? ['jabon1', 'jabon'] : ['jabon' + n], tries = [];
+    bases.forEach(function (b) { SOAP_EXT.forEach(function (e) { tries.push(b + '.' + e); }); });
+    return Promise.all(tries.map(probe)).then(function (r) {
+      var main = r.filter(Boolean)[0];
+      if (!main) return [];
+      var ext = main.split('.').pop();
+      return Promise.all([probe('jabon' + n + '-2.' + ext), probe('jabon' + n + '-3.' + ext)]).then(function (m) {
+        return [main].concat(m.filter(Boolean));
+      });
+    });
+  }
   products.forEach(function (p, i) {
-    var n = i + 1;
-    Promise.all(['jabon' + n + '.jpg', 'jabon' + n + '-2.jpg', 'jabon' + n + '-3.jpg'].map(probe)).then(function (r) {
-      p.imgs = r.filter(Boolean);
-      if (p.imgs.length) route();
+    findSoap(i + 1).then(function (imgs) {
+      p.imgs = imgs;
+      if (imgs.length) route();
     });
   });
+
+  /* ---------- Gift sets automáticos: uno por cada foto giftN ---------- */
+  function findGift(n) {
+    return Promise.all(GIFT_EXT.map(function (e) { return probe('gift' + n + '.' + e); })).then(function (r) {
+      var main = r.filter(Boolean)[0];
+      if (!main) return null;
+      var ext = main.split('.').pop();
+      return Promise.all([probe('gift' + n + '-2.' + ext), probe('gift' + n + '-3.' + ext)]).then(function (more) {
+        return [main].concat(more.filter(Boolean));
+      });
+    });
+  }
+  function loadGifts(n, misses) {
+    if (misses >= GIFT_MAX_MISSES || n > GIFT_LIMIT) return Promise.resolve();
+    return findGift(n).then(function (imgs) {
+      if (!imgs) return loadGifts(n + 1, misses + 1);
+      var info = GIFT_INFO[n] || {};
+      products.push({
+        id: 'gift' + n,
+        name: info.name || 'Gift set ' + n,
+        price: info.price != null ? info.price : GIFT_DEFAULT.price,
+        color: info.color || GIFT_DEFAULT.color,
+        cat: 'sets',
+        isNew: !!info.isNew,
+        desc: info.desc || GIFT_DEFAULT.desc,
+        order: products.length,
+        imgs: imgs
+      });
+      return loadGifts(n + 1, 0);
+    });
+  }
+  loadGifts(1, 0).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
 })();
