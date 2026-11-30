@@ -241,35 +241,50 @@
     });
   });
 
-  /* ---------- Gift sets automáticos: uno por cada foto giftN ---------- */
-  function findGift(n) {
-    return Promise.all(GIFT_EXT.map(function (e) { return probe('gift' + n + '.' + e); })).then(function (r) {
+  /* ---------- Productos automáticos: uno por cada foto con número ----------
+     gift1, gift2...   -> Gift sets
+     rostro1, rostro2... -> Jabones para el rostro (Face soaps)
+     cuerpo1, cuerpo2... -> Jabones para el cuerpo (Body soaps) */
+  var FACE_DEFAULT = { price: 5, color: '#f0b9b0', desc: 'A gentle handmade soap for your face.' };
+  var FACE_INFO = {
+    /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5.5, desc: 'Descripción.' }, */
+  };
+  var BODY_DEFAULT = { price: 4.5, color: '#c9b8ec', desc: 'A handmade soap for your body.' };
+  var BODY_INFO = {
+    /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5, desc: 'Descripción.' }, */
+  };
+  function findAuto(prefix, n) {
+    return Promise.all(GIFT_EXT.map(function (e) { return probe(prefix + n + '.' + e); })).then(function (r) {
       var main = r.filter(Boolean)[0];
       if (!main) return null;
       var ext = main.split('.').pop();
-      return Promise.all([probe('gift' + n + '-2.' + ext), probe('gift' + n + '-3.' + ext)]).then(function (more) {
+      return Promise.all([probe(prefix + n + '-2.' + ext), probe(prefix + n + '-3.' + ext)]).then(function (more) {
         return [main].concat(more.filter(Boolean));
       });
     });
   }
-  function loadGifts(n, misses) {
+  function loadAuto(prefix, cat, infoMap, def, label, n, misses) {
     if (misses >= GIFT_MAX_MISSES || n > GIFT_LIMIT) return Promise.resolve();
-    return findGift(n).then(function (imgs) {
-      if (!imgs) return loadGifts(n + 1, misses + 1);
-      var info = GIFT_INFO[n] || {};
+    return findAuto(prefix, n).then(function (imgs) {
+      if (!imgs) return loadAuto(prefix, cat, infoMap, def, label, n + 1, misses + 1);
+      var info = infoMap[n] || {};
       products.push({
-        id: 'gift' + n,
-        name: info.name || 'Gift set ' + n,
-        price: info.price != null ? info.price : GIFT_DEFAULT.price,
-        color: info.color || GIFT_DEFAULT.color,
-        cat: 'sets',
+        id: prefix + n,
+        name: info.name || label + ' ' + n,
+        price: info.price != null ? info.price : def.price,
+        color: info.color || def.color,
+        cat: cat,
         isNew: !!info.isNew,
-        desc: info.desc || GIFT_DEFAULT.desc,
+        desc: info.desc || def.desc,
         order: products.length,
         imgs: imgs
       });
-      return loadGifts(n + 1, 0);
+      return loadAuto(prefix, cat, infoMap, def, label, n + 1, 0);
     });
   }
-  loadGifts(1, 0).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
+  Promise.all([
+    loadAuto('gift', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set', 1, 0),
+    loadAuto('rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap', 1, 0),
+    loadAuto('cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap', 1, 0)
+  ]).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
 })();
