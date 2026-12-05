@@ -11,14 +11,24 @@
 
   /* ===== CONFIGURA AQUÍ =====
      WHATSAPP: tu número con código de país, sin signos (ej. '50370001234').
-     Archivos junto a index.html: hero-pc.mp4, hero.mp4, foto1.jpg..foto3.jpg,
-     jabon1.jpg..jabon6.jpg (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos).
+     Archivos junto a index.html: hero-pc.mp4 (computadora), hero.mp4 (celular),
+     foto1.jpg..foto3.jpg, jabon1.jpg..jabon6.jpg
+     (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos).
 
-     GIFT SETS AUTOMÁTICOS: cada foto gift1, gift2, gift3, gift4... que pongas
-     junto a index.html crea un gift set sola. Acepta .jpeg, .jpg, .png y .webp.
-     Opcional gift1-2.jpeg y gift1-3.jpeg para tener galería en ese regalo.
-     Los números pueden saltarse hasta 2 (gift5 y gift8 funcionan), pero si
-     hay 3 vacíos seguidos deja de buscar. */
+     PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
+     producto sola. Acepta .jpeg, .jpg, .png y .webp. Opcional lenceria1-2.jpeg y
+     lenceria1-3.jpeg para tener galería en ese producto.
+       gift1, gift2...          -> Gift sets
+       rostro1, rostro2...      -> Face soaps
+       cuerpo1, cuerpo2...      -> Body soaps
+       lenceria1, lenceria2...  -> Lencería
+       brasier1, brasier2...    -> Brasieles
+       blumer1, blumer2...      -> Blumeres
+       tanga1, tanga2...        -> Tangas hilos
+       setcrema1, setcrema2...  -> Cremas y lociones > Sets (crema + splash)
+       crema1, crema2...        -> Cremas y lociones > Cremas
+       splash1, splash2...      -> Cremas y lociones > Body splash
+     Los números pueden saltarse hasta 2, pero si hay 3 vacíos seguidos deja de buscar. */
   var WHATSAPP = '';
   var products = [
     { id: 'lavanda', name: 'Lavender & oat', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: false, desc: 'Gentle cold-process bar with oats and lavender.' },
@@ -43,7 +53,13 @@
   var giftsReady = false;
 
   products.forEach(function (p, i) { p.order = i; p.imgs = []; });
-  var TITLES = { all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets' };
+  var TITLES = {
+    all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets',
+    lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
+    cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
+  };
+  /* "Cremas y lociones" muestra juntas las tres categorías de su submenú */
+  var GROUPS = { cremas: ['sets-cremas', 'cremas-solas', 'splash'] };
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
 
   function probe(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(src); }; i.onerror = function () { r(null); }; i.src = src; }); }
@@ -59,6 +75,13 @@
   hv.addEventListener('error', function () { heroBox.classList.remove('has-video'); });
   hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
+  /* Copia difuminada del video para rellenar los lados, así el video se ve completo */
+  var hvBg = document.createElement('video');
+  hvBg.className = 'hero-video-bg'; hvBg.src = hv.src;
+  hvBg.muted = true; hvBg.loop = true; hvBg.autoplay = true; hvBg.playsInline = true;
+  hvBg.setAttribute('aria-hidden', 'true');
+  heroBox.insertBefore(hvBg, hv);
+  var pr2 = hvBg.play(); if (pr2 && pr2.catch) pr2.catch(function () {});
 
   /* ---------- Photo slideshow ---------- */
   var items = $$('#photoShow .show-item'), cur = 0, timer;
@@ -66,7 +89,8 @@
     probe('foto' + (i + 1) + '.jpg').then(function (src) {
       if (!src) return;
       var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
-      var b = $('.bar', it); if (b) b.remove(); it.appendChild(img);
+      var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
+      var b = $('.bar', it); if (b) b.remove(); it.appendChild(bg); it.appendChild(img);
     });
   });
   function goShow(n) { items[cur].classList.remove('is-on'); cur = (n + items.length) % items.length; items[cur].classList.add('is-on'); }
@@ -76,11 +100,11 @@
   restart();
 
   /* ---------- Cart ---------- */
-  var cart = LS.get('sabila_cart', []);
+  var cart = LS.get('sexygeorges_cart', []);
   function count() { return cart.reduce(function (s, x) { return s + x.qty; }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
   function save() {
-    LS.set('sabila_cart', cart);
+    LS.set('sexygeorges_cart', cart);
     var c = $('#cartCount'); c.textContent = count(); c.hidden = !count();
   }
   function addToCart(id) {
@@ -90,7 +114,7 @@
   }
   function renderCart() {
     var box = $('#cart');
-    /* Los gift sets se cargan después; hasta entonces no se borra nada del carrito */
+    /* Los productos automáticos se cargan después; hasta entonces no se borra nada del carrito */
     var shown = cart.filter(function (x) { return find(x.id); });
     if (giftsReady) cart = shown;
     if (!shown.length) {
@@ -127,9 +151,15 @@
 
   /* ---------- Listing ---------- */
   var filter = 'all';
+  function inFilter(p) {
+    if (filter === 'all') return true;
+    if (filter === 'new') return p.isNew;
+    var g = GROUPS[filter];
+    return g ? g.indexOf(p.cat) > -1 : p.cat === filter;
+  }
   function renderList() {
     $('#listTitle').textContent = TITLES[filter] || 'All Soaps';
-    var list = products.filter(function (p) { return filter === 'all' || (filter === 'new' ? p.isNew : p.cat === filter); });
+    var list = products.filter(inFilter);
     var s = $('#sort').value;
     if (s === 'newest') list.sort(function (a, b) { return (b.isNew - a.isNew) || (b.order - a.order); });
     else if (s === 'low') list.sort(function (a, b) { return a.price - b.price; });
@@ -186,7 +216,7 @@
     if (!f || !l) { m.textContent = 'Please enter your first and last name.'; return; }
     if (!okEmail(em)) { m.textContent = 'Please enter a valid email.'; return; }
     if (pw.length < 6) { m.textContent = 'Password must be at least 6 characters.'; return; }
-    LS.set('sabila_user', { first: f, last: l, email: em });
+    LS.set('sexygeorges_user', { first: f, last: l, email: em });
     m.textContent = 'Welcome, ' + f + '! Your account was created.';
     this.reset();
   });
@@ -241,10 +271,7 @@
     });
   });
 
-  /* ---------- Productos automáticos: uno por cada foto con número ----------
-     gift1, gift2...   -> Gift sets
-     rostro1, rostro2... -> Jabones para el rostro (Face soaps)
-     cuerpo1, cuerpo2... -> Jabones para el cuerpo (Body soaps) */
+  /* ---------- Productos automáticos: uno por cada foto con número ---------- */
   var FACE_DEFAULT = { price: 5, color: '#f0b9b0', desc: 'A gentle handmade soap for your face.' };
   var FACE_INFO = {
     /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5.5, desc: 'Descripción.' }, */
@@ -253,6 +280,24 @@
   var BODY_INFO = {
     /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5, desc: 'Descripción.' }, */
   };
+
+  /* Categorías nuevas. Precio y descripción por defecto (cámbialos aquí) y, opcional,
+     datos por producto: INFO.lenceria[1] = { name: 'Conjunto rosa', price: 25, desc: 'Descripción.' }; */
+  var def = function (price, color, desc) { return { price: price, color: color, desc: desc }; };
+  var INFO = { lenceria: {}, brasier: {}, blumer: {}, tanga: {}, setcrema: {}, crema: {}, splash: {} };
+  var AUTO = [
+    ['gift', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set'],
+    ['rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap'],
+    ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap'],
+    ['lenceria', 'lenceria', INFO.lenceria, def(15, '#f0b9b0', 'Lencería delicada y cómoda.'), 'Lencería'],
+    ['brasier', 'brasieles', INFO.brasier, def(12, '#e6c2d0', 'Brasier cómodo con encaje suave.'), 'Brasier'],
+    ['blumer', 'blumeres', INFO.blumer, def(8, '#d9c7ee', 'Blumer suave y cómodo.'), 'Blumer'],
+    ['tanga', 'tangas', INFO.tanga, def(6, '#f2c96a', 'Tanga hilo de encaje.'), 'Tanga hilo'],
+    ['setcrema', 'sets-cremas', INFO.setcrema, def(18, '#b8d8c3', 'Set de crema y splash.'), 'Set crema + splash'],
+    ['crema', 'cremas-solas', INFO.crema, def(7, '#e6dac0', 'Crema corporal hidratante.'), 'Crema'],
+    ['splash', 'splash', INFO.splash, def(8, '#c9b8ec', 'Body splash con aroma suave.'), 'Body splash']
+  ];
+
   function findAuto(prefix, n) {
     return Promise.all(GIFT_EXT.map(function (e) { return probe(prefix + n + '.' + e); })).then(function (r) {
       var main = r.filter(Boolean)[0];
@@ -263,28 +308,26 @@
       });
     });
   }
-  function loadAuto(prefix, cat, infoMap, def, label, n, misses) {
+  function loadAuto(prefix, cat, infoMap, d, label, n, misses) {
     if (misses >= GIFT_MAX_MISSES || n > GIFT_LIMIT) return Promise.resolve();
     return findAuto(prefix, n).then(function (imgs) {
-      if (!imgs) return loadAuto(prefix, cat, infoMap, def, label, n + 1, misses + 1);
+      if (!imgs) return loadAuto(prefix, cat, infoMap, d, label, n + 1, misses + 1);
       var info = infoMap[n] || {};
       products.push({
         id: prefix + n,
         name: info.name || label + ' ' + n,
-        price: info.price != null ? info.price : def.price,
-        color: info.color || def.color,
+        price: info.price != null ? info.price : d.price,
+        color: info.color || d.color,
         cat: cat,
         isNew: !!info.isNew,
-        desc: info.desc || def.desc,
+        desc: info.desc || d.desc,
         order: products.length,
         imgs: imgs
       });
-      return loadAuto(prefix, cat, infoMap, def, label, n + 1, 0);
+      return loadAuto(prefix, cat, infoMap, d, label, n + 1, 0);
     });
   }
-  Promise.all([
-    loadAuto('gift', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set', 1, 0),
-    loadAuto('rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap', 1, 0),
-    loadAuto('cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap', 1, 0)
-  ]).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
+  Promise.all(AUTO.map(function (a) {
+    return loadAuto(a[0], a[1], a[2], a[3], a[4], 1, 0);
+  })).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
 })();
