@@ -75,13 +75,6 @@
   hv.addEventListener('error', function () { heroBox.classList.remove('has-video'); });
   hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
-  /* Copia difuminada del video para rellenar los lados, así el video se ve completo */
-  var hvBg = document.createElement('video');
-  hvBg.className = 'hero-video-bg'; hvBg.src = hv.src;
-  hvBg.muted = true; hvBg.loop = true; hvBg.autoplay = true; hvBg.playsInline = true;
-  hvBg.setAttribute('aria-hidden', 'true');
-  heroBox.insertBefore(hvBg, hv);
-  var pr2 = hvBg.play(); if (pr2 && pr2.catch) pr2.catch(function () {});
 
   /* ---------- Photo slideshow ---------- */
   var items = $$('#photoShow .show-item'), cur = 0, timer;
