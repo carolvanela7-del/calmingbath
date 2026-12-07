@@ -73,7 +73,7 @@
   var heroBox = $('#heroBox'), hv = $('#heroVideo');
   hv.addEventListener('playing', function () { heroBox.classList.add('has-video'); });
   hv.addEventListener('error', function () { heroBox.classList.remove('has-video'); });
-  hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
+  hv.src = (window.matchMedia('(max-width:700px)').matches ? 'hero.mp4' : 'hero-pc.mp4') + '?v=2';
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
 
   /* ---------- Photo slideshow ---------- */
