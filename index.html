@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title> Calming Bath</title>
-<meta name="claude:search" content="Tienda online Calming Bath de jabones artesanales hechos a mano. Se navega por inicio, tienda con jabones de rostro y cuerpo, carrito con pedido por WhatsApp, crear cuenta y sobre nosotros. Estilo crema y verde suave, tipo boutique.">
+<meta name="claude:search" content="Tienda online Calming Bath de jabones artesanales hechos a mano. Se navega por inicio, tienda con jabones, carrito con pedido por WhatsApp, crear cuenta y sobre nosotros. Estilo crema y verde suave, tipo boutique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Figtree:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -168,55 +168,52 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 <div class="announce">Bienvenido, envio gratis apartir de 4 jabones en adelante  </div>
 
 <header class="site-header">
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
   <a class="logo" href="#/" aria-label="Inicio">Calming Bath</a>
   <nav id="nav" aria-label="Main">
-    <a class="nav-link" href="#/">HOME</a>
+    <a class="nav-link" href="#/">INICIO</a>
     <div class="has-menu">
-      <a class="nav-link" href="#/shop/all">SHOP</a>
+      <a class="nav-link" href="#/shop/all">TIENDA</a>
       <ul class="dropdown">
-        <li><a href="#/shop/all">All soaps</a></li>
-        <li><a href="#/shop/new">New arrivals</a></li>
-        <li><a href="#/shop/face">Face soaps</a></li>
-        <li><a href="#/shop/body">Body soaps</a></li>
+        <li><a href="#/shop/all">Jabones</a></li>
+        <li><a href="#/shop/new">Nuevos</a></li>
       </ul>
     </div>
-    <a class="nav-link" href="#/about">ABOUT US</a>
-    <a class="nav-link" href="#/account/register">CREATE ACCOUNT</a>
+    <a class="nav-link" href="#/about">SOBRE NOSOTROS</a>
   </nav>
-  <a class="cart-link" href="#/cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+  <a class="cart-link" href="#/cart" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
 </header>
 
 <!-- Home -->
 <div id="home">
   <!-- Los .mp4 van sueltos junto a este index.html: hero-pc.mp4 (computadora) y hero.mp4 (celular) -->
-  <section class="hero" id="heroBox" aria-label="Welcome">
+  <section class="hero" id="heroBox" aria-label="Bienvenida">
     <div class="vid-bg" aria-hidden="true"></div>
     <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
     <div class="copy">
       <h1>Calming Bath</h1>
-      <p>Cold-process bars with plant oils and natural scents</p>
-      <a class="btn" href="#/shop/all">Shop calming bath</a>
+      <p>Jabones en frío con aceites vegetales y aromas naturales</p>
+      <a class="btn" href="#/shop/all">Ver jabones</a>
     </div>
   </section>
 
   <!-- Fotos pasando: foto1.jpg ... foto3.jpg (si no existen se ve el jabón de reemplazo) -->
-  <section class="hero slides" id="photoShow" aria-roledescription="carousel" aria-label="Photos">
+  <section class="hero slides" id="photoShow" aria-roledescription="carousel" aria-label="Fotos">
     <div class="show-item is-on" style="--c:#c9b8ec"><div class="bar"></div></div>
     <div class="show-item" style="--c:#f2c96a"><div class="bar"></div></div>
     <div class="show-item" style="--c:#b8d8c3"><div class="bar"></div></div>
-    <button class="show-arrow show-prev" type="button" aria-label="Previous photo">&#8249;</button>
-    <button class="show-arrow show-next" type="button" aria-label="Next photo">&#8250;</button>
+    <button class="show-arrow show-prev" type="button" aria-label="Foto anterior">&#8249;</button>
+    <button class="show-arrow show-next" type="button" aria-label="Foto siguiente">&#8250;</button>
   </section>
 </div>
 
 <!-- Listado -->
 <main class="listing" id="products" hidden>
-  <h1 class="list-title" id="listTitle">All Soaps</h1>
-  <div class="sortbar"><label><span class="sr-only">Sort by</span>
-    <select id="sort"><option value="best">Best selling</option><option value="newest">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label></div>
+  <h1 class="list-title" id="listTitle">Jabones</h1>
+  <div class="sortbar"><label><span class="sr-only">Ordenar por</span>
+    <select id="sort"><option value="best">Más vendidos</option><option value="newest">Más nuevos</option><option value="low">Precio: de menor a mayor</option><option value="high">Precio: de mayor a menor</option></select></label></div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>No products found.</p>
+  <p class="empty" id="empty" hidden>No se encontraron productos.</p>
 </main>
 
 <!-- Producto -->
@@ -227,43 +224,30 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
 <!-- About -->
 <main class="info" id="about" hidden>
-  <h1 class="list-title">ABOUT US</h1>
+  <h1 class="list-title">SOBRE NOSOTROS</h1>
   <section class="about-card">
-    <p class="tag">OUR STORY</p>
-    <h2>Soap made slowly, by hand</h2>
+    <p class="tag">NUESTRA HISTORIA</p>
+    <h2>Jabón hecho despacio, a mano</h2>
     <span class="line"></span>
-    <p class="quote">Every bar cures for four weeks so it lasts longer and treats your skin better.</p>
+    <p class="quote">Cada barra cura durante cuatro semanas para que dure más y cuide mejor tu piel.</p>
   </section>
-</main>
-
-<!-- Crear cuenta -->
-<main class="info" id="register" hidden>
-  <h1 class="list-title">Create account</h1>
-  <form class="form" id="regForm" novalidate>
-    <label for="rFirst">First name</label><input id="rFirst" type="text" autocomplete="given-name">
-    <label for="rLast">Last name</label><input id="rLast" type="text" autocomplete="family-name">
-    <label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email">
-    <label for="rPass">Password</label><input id="rPass" type="password" autocomplete="new-password">
-    <p class="form-msg" id="regMsg" role="status" aria-live="polite"></p>
-    <button type="submit" class="btn">Create</button>
-  </form>
 </main>
 
 <footer class="site-footer">
   <section class="foot-main">
     <div>
-      <h3>NEWSLETTER</h3>
-      <p>Sign up for new scents, offers and more.</p>
+      <h3>BOLETÍN</h3>
+      <p>Suscríbete para conocer nuevos aromas, ofertas y más.</p>
       <form id="newsForm" novalidate>
-        <input type="email" id="nEmail" placeholder="Your email" aria-label="Your email" autocomplete="email">
-        <button type="submit" class="btn">Subscribe</button>
+        <input type="email" id="nEmail" placeholder="Tu correo" aria-label="Tu correo" autocomplete="email">
+        <button type="submit" class="btn">Suscribirme</button>
         <p class="form-msg" id="newsMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
     <div>
-      <h3>INFORMATION</h3>
-      <p>Write to us for quick support.</p>
-      <p><b>Email:</b> calmingbath5@gmail.com<br><b>Store:</b> San Salvador, El Salvador</p>
+      <h3>INFORMACIÓN</h3>
+      <p>Escríbenos para recibir atención rápida.</p>
+      <p><b>Correo:</b> calmingbath5@gmail.com<br><b>Tienda:</b> San Salvador, El Salvador</p>
     </div>
   </section>
   <p class="copy-line">© 2026, <a href="#/">calming bath</a></p>
@@ -290,8 +274,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
      PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
      producto sola. Acepta .jpeg, .jpg, .png y .webp. Opcional lenceria1-2.jpeg y
      lenceria1-3.jpeg para tener galería en ese producto.
-       rostro1, rostro2...      -> Face soaps
-       cuerpo1, cuerpo2...      -> Body soaps
+       cuerpo1, cuerpo2...      -> Jabones
        lenceria1, lenceria2...  -> Lencería
        brasier1, brasier2...    -> Brasieles
        blumer1, blumer2...      -> Blumeres
@@ -302,12 +285,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
      Los números pueden saltarse hasta 2, pero si hay 3 vacíos seguidos deja de buscar. */
   var WHATSAPP = '50374437974';
   var products = [
-    { id: 'lavanda', name: 'Lavender & oat', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: false, desc: 'Gentle cold-process bar with oats and lavender.' },
-    { id: 'naranja', name: 'Orange & honey', price: 4.5, color: '#f2c96a', cat: 'body', isNew: true, desc: 'Bright citrus scent with a touch of honey.' },
-    { id: 'carbon', name: 'Charcoal & mint', price: 5, color: '#9aa8a2', cat: 'face', isNew: false, desc: 'Deep-cleansing bar with activated charcoal.' },
-    { id: 'rosa', name: 'Rose & clay', price: 5, color: '#f0b9b0', cat: 'face', isNew: true, desc: 'Soft rose clay for sensitive skin.' },
-    { id: 'cafe', name: 'Coffee & cinnamon', price: 4.75, color: '#b58f73', cat: 'body', isNew: false, desc: 'Exfoliating bar with ground coffee.' },
-    { id: 'sabila', name: 'Aloe & cucumber', price: 4.5, color: '#b8d8c3', cat: 'face', isNew: false, desc: 'Fresh and hydrating, made with aloe vera.' }
+    { id: 'lavanda', n: 1, name: 'Lavanda y avena', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: true, desc: 'Barra suave de proceso en frío con avena y lavanda.' },
+    { id: 'naranja', n: 2, name: 'Naranja y miel', price: 4.5, color: '#f2c96a', cat: 'body', isNew: true, desc: 'Aroma cítrico brillante con un toque de miel.' },
+    { id: 'cafe', n: 5, name: 'Café y canela', price: 4.75, color: '#b58f73', cat: 'body', isNew: true, desc: 'Barra exfoliante con café molido.' }
   ];
 
   var GIFT_EXT = ['jpeg', 'jpg', 'png', 'webp'];
@@ -316,7 +296,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   products.forEach(function (p, i) { p.order = i; p.imgs = []; });
   var TITLES = {
-    all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps',
+    all: 'Jabones', 'new': 'Nuevos',
     lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
     cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
   };
@@ -416,7 +396,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     return g ? g.indexOf(p.cat) > -1 : p.cat === filter;
   }
   function renderList() {
-    $('#listTitle').textContent = TITLES[filter] || 'All Soaps';
+    $('#listTitle').textContent = TITLES[filter] || 'Jabones';
     var list = products.filter(inFilter);
     var s = $('#sort').value;
     if (s === 'newest') list.sort(function (a, b) { return (b.isNew - a.isNew) || (b.order - a.order); });
@@ -434,19 +414,19 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var gi = 0, cp = null;
   function renderProduct(id) {
     var p = cp = find(id), box = $('#productView');
-    if (!p) { box.innerHTML = '<p class="empty">Product not found. <a href="#/shop/all">Back to shop</a></p>'; return; }
+    if (!p) { box.innerHTML = '<p class="empty">Producto no encontrado. <a href="#/shop/all">Volver a la tienda</a></p>'; return; }
     gi = 0;
     var n = Math.max(1, p.imgs.length), many = p.imgs.length > 1, slides = '', thumbs = '';
     for (var i = 0; i < n; i++) {
       slides += '<div class="gslide' + (i === 0 ? ' is-on' : '') + '">' + inner(p, i) + '</div>';
-      thumbs += '<button type="button" class="thumb' + (i === 0 ? ' is-cur' : '') + '" data-a="thumb" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '">' + inner(p, i) + '</button>';
+      thumbs += '<button type="button" class="thumb' + (i === 0 ? ' is-cur' : '') + '" data-a="thumb" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '">' + inner(p, i) + '</button>';
     }
-    box.innerHTML = '<div class="crumbs"><a href="#/">Home</a> / <a href="#/shop/all">All soaps</a> / <span class="cur">' + esc(p.name) + '</span></div>' +
+    box.innerHTML = '<div class="crumbs"><a href="#/">Inicio</a> / <a href="#/shop/all">Jabones</a> / <span class="cur">' + esc(p.name) + '</span></div>' +
       '<div class="pgrid"><div><div class="gal-stage">' + slides +
-      (many ? '<button type="button" class="gal-arrow gal-p" data-a="prev" aria-label="Previous">&#8249;</button><button type="button" class="gal-arrow gal-n" data-a="next" aria-label="Next">&#8250;</button>' : '') +
+      (many ? '<button type="button" class="gal-arrow gal-p" data-a="prev" aria-label="Anterior">&#8249;</button><button type="button" class="gal-arrow gal-n" data-a="next" aria-label="Siguiente">&#8250;</button>' : '') +
       '</div>' + (many ? '<div class="thumbs">' + thumbs + '</div>' : '') + '</div>' +
       '<div><h1 class="ptitle">' + esc(p.name) + '</h1><p class="pprice">' + money(p.price) + '</p>' +
-      '<button type="button" class="atc" data-a="add">Add to cart</button><p class="pdesc">' + esc(p.desc) + '</p></div></div>';
+      '<button type="button" class="atc" data-a="add">Agregar al carrito</button><p class="pdesc">' + esc(p.desc) + '</p></div></div>';
   }
   function gallery(n) {
     var s = $$('#productView .gslide'), t = $$('#productView .thumb');
@@ -461,28 +441,18 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     else if (a === 'next') gallery(gi + 1);
     else if (a === 'thumb') gallery(+b.dataset.i);
     else if (a === 'add') {
-      addToCart(cp.id); b.textContent = 'Added ✓';
-      setTimeout(function () { b.textContent = 'Add to cart'; }, 1200);
+      addToCart(cp.id); b.textContent = 'Agregado ✓';
+      setTimeout(function () { b.textContent = 'Agregar al carrito'; }, 1200);
     }
   });
 
   /* ---------- Forms ---------- */
   var okEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-  $('#regForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = $('#rFirst').value.trim(), l = $('#rLast').value.trim(), em = $('#rEmail').value.trim(), pw = $('#rPass').value, m = $('#regMsg');
-    if (!f || !l) { m.textContent = 'Please enter your first and last name.'; return; }
-    if (!okEmail(em)) { m.textContent = 'Please enter a valid email.'; return; }
-    if (pw.length < 6) { m.textContent = 'Password must be at least 6 characters.'; return; }
-    LS.set('sexygeorges_user', { first: f, last: l, email: em });
-    m.textContent = 'Welcome, ' + f + '! Your account was created.';
-    this.reset();
-  });
   $('#newsForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('#nEmail').value.trim(), m = $('#newsMsg');
-    if (!okEmail(v)) { m.textContent = 'Please enter a valid email.'; return; }
-    m.textContent = 'Thanks for subscribing!'; this.reset();
+    if (!okEmail(v)) { m.textContent = 'Ingresa un correo válido.'; return; }
+    m.textContent = '¡Gracias por suscribirte!'; this.reset();
   });
 
   /* ---------- Menu ---------- */
@@ -492,14 +462,13 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Router ---------- */
   var PH = '';
-  var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about'), register: $('#register') };
+  var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about') };
   function route() {
     var parts = (PH || location.hash).replace(/^#\/?/, '').split('/'), name = 'home';
     if (parts[0] === 'shop') { name = 'products'; filter = TITLES[parts[1]] ? parts[1] : 'all'; renderList(); }
     else if (parts[0] === 'product') { name = 'productView'; renderProduct(parts[1]); }
     else if (parts[0] === 'cart') { name = 'cart'; renderCart(); }
     else if (parts[0] === 'about') name = 'about';
-    else if (parts[0] === 'account') name = 'register';
     Object.keys(V).forEach(function (k) { V[k].hidden = k !== name; });
     window.scrollTo(0, 0);
   }
@@ -530,18 +499,14 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     });
   }
   products.forEach(function (p, i) {
-    findSoap(i + 1).then(function (imgs) {
+    findSoap(p.n).then(function (imgs) {
       p.imgs = imgs;
       if (imgs.length) route();
     });
   });
 
   /* ---------- Productos automáticos: uno por cada foto con número ---------- */
-  var FACE_DEFAULT = { price: 5, color: '#f0b9b0', desc: 'A gentle handmade soap for your face.' };
-  var FACE_INFO = {
-    /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5.5, desc: 'Descripción.' }, */
-  };
-  var BODY_DEFAULT = { price: 4.5, color: '#c9b8ec', desc: 'A handmade soap for your body.' };
+  var BODY_DEFAULT = { price: 4.5, color: '#c9b8ec', desc: 'Jabón artesanal para tu cuerpo.' };
   var BODY_INFO = {
     /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5, desc: 'Descripción.' }, */
   };
@@ -551,8 +516,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var def = function (price, color, desc) { return { price: price, color: color, desc: desc }; };
   var INFO = { lenceria: {}, brasier: {}, blumer: {}, tanga: {}, setcrema: {}, crema: {}, splash: {} };
   var AUTO = [
-    ['rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap'],
-    ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap'],
+    ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Jabón'],
     ['lenceria', 'lenceria', INFO.lenceria, def(15, '#f0b9b0', 'Lencería delicada y cómoda.'), 'Lencería'],
     ['brasier', 'brasieles', INFO.brasier, def(12, '#e6c2d0', 'Brasier cómodo con encaje suave.'), 'Brasier'],
     ['blumer', 'blumeres', INFO.blumer, def(8, '#d9c7ee', 'Blumer suave y cómodo.'), 'Blumer'],
