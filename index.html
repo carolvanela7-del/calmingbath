@@ -141,7 +141,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .foot-main{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:56px clamp(20px,5vw,64px) 50px}
 .foot-main h3{margin:0 0 18px;font:400 18px "Noto Serif",Georgia,serif}
 .foot-main p{margin:0 0 12px;font-size:13px;line-height:1.7}
-.foot-main form{max-width:300px;margin-top:20px}
+.foot-main .wa-btn{margin-top:14px}.foot-main form{max-width:300px;margin-top:20px}
 .foot-main input{height:43px;margin-bottom:10px}
 .copy-line{margin:0;padding:0 clamp(20px,5vw,64px) 36px;font-size:11px}
 
@@ -236,13 +236,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 <footer class="site-footer">
   <section class="foot-main">
     <div>
-      <h3>BOLETÍN</h3>
-      <p>Suscríbete para conocer nuevos aromas, ofertas y más.</p>
-      <form id="newsForm" novalidate>
-        <input type="email" id="nEmail" placeholder="Tu correo" aria-label="Tu correo" autocomplete="email">
-        <button type="submit" class="btn">Suscribirme</button>
-        <p class="form-msg" id="newsMsg" role="status" aria-live="polite"></p>
-      </form>
+      <h3>COMPRA POR WHATSAPP</h3>
+      <p>Para efectuar tu compra, te ayudaremos por WhatsApp. Escríbenos y estaremos muy felices de atenderte.</p>
+      <a class="btn wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
     <div>
       <h3>INFORMACIÓN</h3>
@@ -341,6 +337,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   function save() {
     LS.set('sexygeorges_cart', cart);
     var c = $('#cartCount'); c.textContent = count(); c.hidden = !count();
+    var w = $('#waBtn'); if (w) w.href = waUrl();
   }
   function addToCart(id) {
     var f = cart.filter(function (x) { return x.id === id; })[0];
@@ -448,13 +445,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Forms ---------- */
   var okEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-  $('#newsForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = $('#nEmail').value.trim(), m = $('#newsMsg');
-    if (!okEmail(v)) { m.textContent = 'Ingresa un correo válido.'; return; }
-    m.textContent = '¡Gracias por suscribirte!'; this.reset();
-  });
-
   /* ---------- Menu ---------- */
   var nav = $('#nav'), mb = $('#menuBtn');
   mb.addEventListener('click', function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
