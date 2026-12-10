@@ -332,7 +332,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Cart ---------- */
   var cart = LS.get('sexygeorges_cart', []);
-  function count() { return cart.reduce(function (s, x) { return s + x.qty; }, 0); }
+  function count() { return cart.reduce(function (s, x) { return s + (find(x.id) ? x.qty : 0); }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
   function save() {
     LS.set('sexygeorges_cart', cart);
@@ -547,7 +547,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   Promise.all(AUTO.map(function (a) {
     return loadAuto(a[0], a[1], a[2], a[3], a[4], 1, 0);
-  })).catch(function () {}).then(function () { giftsReady = true; save(); route(); });
+  })).catch(function () {}).then(function () { giftsReady = true; cart = cart.filter(function (x) { return find(x.id); }); save(); route(); });
 })();
 
 </script>
