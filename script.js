@@ -18,7 +18,6 @@
      PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
      producto sola. Acepta .jpeg, .jpg, .png y .webp. Opcional lenceria1-2.jpeg y
      lenceria1-3.jpeg para tener galería en ese producto.
-       gift1, gift2...          -> Gift sets
        rostro1, rostro2...      -> Face soaps
        cuerpo1, cuerpo2...      -> Body soaps
        lenceria1, lenceria2...  -> Lencería
@@ -39,22 +38,13 @@
     { id: 'sabila', name: 'Aloe & cucumber', price: 4.5, color: '#b8d8c3', cat: 'face', isNew: false, desc: 'Fresh and hydrating, made with aloe vera.' }
   ];
 
-  /* Datos de los gift sets. Es OPCIONAL: si una foto no tiene línea aquí,
-     sale como "Gift set N" con el precio y descripción por defecto.
-     Para darle nombre y precio a un regalo nuevo, agrega una línea con su número. */
-  var GIFT_DEFAULT = { price: 15, color: '#d9c7ee', desc: 'A handmade gift set with our soaps.' };
-  var GIFT_INFO = {
-    1: { name: 'Trio gift set', price: 12, desc: 'Three of our favorite bars in a gift box.' },
-    2: { name: 'Relax gift set', price: 15, desc: 'Soaps and treats in a cozy gift basket.' },
-    3: { name: 'Sweet gift box', price: 18, isNew: true, desc: 'Handmade soaps, body lotion and chocolates in a pink box.' }
-  };
   var GIFT_EXT = ['jpeg', 'jpg', 'png', 'webp'];
   var GIFT_MAX_MISSES = 3, GIFT_LIMIT = 100;
   var giftsReady = false;
 
   products.forEach(function (p, i) { p.order = i; p.imgs = []; });
   var TITLES = {
-    all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps', sets: 'Gift Sets',
+    all: 'All Soaps', 'new': 'New Arrivals', face: 'Face Soaps', body: 'Body Soaps',
     lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
     cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
   };
@@ -282,7 +272,6 @@
   var def = function (price, color, desc) { return { price: price, color: color, desc: desc }; };
   var INFO = { lenceria: {}, brasier: {}, blumer: {}, tanga: {}, setcrema: {}, crema: {}, splash: {} };
   var AUTO = [
-    ['gift', 'sets', GIFT_INFO, GIFT_DEFAULT, 'Gift set'],
     ['rostro', 'face', FACE_INFO, FACE_DEFAULT, 'Face soap'],
     ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Body soap'],
     ['lenceria', 'lenceria', INFO.lenceria, def(15, '#f0b9b0', 'Lencería delicada y cómoda.'), 'Lencería'],
