@@ -197,11 +197,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     </div>
   </section>
 
-  <!-- Fotos pasando: foto1.jpg ... foto3.jpg (si no existen se ve el jabón de reemplazo) -->
+  <!-- Carrusel de fotos (debajo del héroe): las fotos van en la carpeta carrusel/ y se listan en el script -->
   <section class="hero slides" id="photoShow" aria-roledescription="carousel" aria-label="Fotos">
-    <div class="show-item is-on" style="--c:#c9b8ec"><div class="bar"></div></div>
-    <div class="show-item" style="--c:#f2c96a"><div class="bar"></div></div>
-    <div class="show-item" style="--c:#b8d8c3"><div class="bar"></div></div>
     <button class="show-arrow show-prev" type="button" aria-label="Foto anterior">&#8249;</button>
     <button class="show-arrow show-next" type="button" aria-label="Foto siguiente">&#8250;</button>
   </section>
@@ -263,41 +260,49 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ===== CONFIGURA AQUÍ =====
      WHATSAPP: tu número con código de país, sin signos (ej. '50370001234').
-     Archivos junto a index.html: hero-pc.mp4 (computadora), hero.mp4 (celular),
-     foto1.jpg..foto3.jpg, jabon1.jpg..jabon6.jpg
-     (y opcional jabon1-2.jpg, jabon1-3.jpg para más fotos).
 
-     PRODUCTOS AUTOMÁTICOS: cada foto numerada que pongas junto a index.html crea un
-     producto sola. Acepta .jpeg, .jpg, .png y .webp. Opcional lenceria1-2.jpeg y
-     lenceria1-3.jpeg para tener galería en ese producto.
-       cuerpo1, cuerpo2...      -> Jabones
-       lenceria1, lenceria2...  -> Lencería
-       brasier1, brasier2...    -> Brasieles
-       blumer1, blumer2...      -> Blumeres
-       tanga1, tanga2...        -> Tangas hilos
-       setcrema1, setcrema2...  -> Cremas y lociones > Sets (crema + splash)
-       crema1, crema2...        -> Cremas y lociones > Cremas
-       splash1, splash2...      -> Cremas y lociones > Body splash
-     Los números pueden saltarse hasta 2, pero si hay 3 vacíos seguidos deja de buscar. */
+     CARPETAS (junto a index.html):
+       jabones/   -> fotos de tus jabones (ponles el nombre que quieras)
+       nuevos/    -> fotos de los jabones nuevos (salen en la sección "Nuevos" y también en "Jabones")
+       carrusel/  -> fotos que pasan debajo del héroe
+       hero-pc.mp4 (computadora) y hero.mp4 (celular) van sueltos junto a index.html
+
+     Para agregar un jabón: pon su foto en la carpeta y agrega una línea en la lista de abajo con el
+     nombre EXACTO del archivo. Fotos extra del mismo jabón: ponlas en "fotos" ['a.jpeg','a-2.jpeg']. */
   var WHATSAPP = '50374437974';
-  var products = [
-    { id: 'lavanda', n: 1, name: 'Lavanda y avena', price: 4.5, color: '#c9b8ec', cat: 'body', isNew: true, desc: 'Barra suave de proceso en frío con avena y lavanda.' },
-    { id: 'naranja', n: 2, name: 'Naranja y miel', price: 4.5, color: '#f2c96a', cat: 'body', isNew: true, desc: 'Aroma cítrico brillante con un toque de miel.' },
-    { id: 'cafe', n: 5, name: 'Café y canela', price: 4.75, color: '#b58f73', cat: 'body', isNew: true, desc: 'Barra exfoliante con café molido.' }
+
+  var CARPETA_JABONES = 'jabones/';
+  var CARPETA_NUEVOS = 'nuevos/';
+  var CARPETA_CARRUSEL = 'carrusel/';
+
+  var CARRUSEL = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
+
+  var JABONES = [
+    { fotos: ['lavanda-avena.jpeg'], nombre: 'Lavanda y avena', precio: 4.5, desc: 'Barra suave de proceso en frío con avena y lavanda.' },
+    { fotos: ['cafe-canela.jpeg'], nombre: 'Café y canela', precio: 4.75, desc: 'Barra exfoliante con café molido.' }
+  ];
+  var NUEVOS = [
+    { fotos: ['naranja-miel.jpeg'], nombre: 'Naranja y miel', precio: 4.5, desc: 'Aroma cítrico brillante con un toque de miel.' }
   ];
 
-  var GIFT_EXT = ['jpeg', 'jpg', 'png', 'webp'];
-  var GIFT_MAX_MISSES = 3, GIFT_LIMIT = 100;
-  var giftsReady = false;
+  var COLORES = ['#c9b8ec', '#f2c96a', '#b8d8c3', '#f0b9b0', '#b58f73'];
+  var products = [];
+  function slug(f) { return f.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+  function addAll(lista, carpeta, nuevo) {
+    lista.forEach(function (it) {
+      var fotos = it.fotos || [it.foto];
+      products.push({
+        id: (nuevo ? 'n-' : 'j-') + slug(fotos[0]), name: it.nombre, price: it.precio,
+        color: it.color || COLORES[products.length % COLORES.length], cat: nuevo ? 'nuevos' : 'jabones',
+        isNew: nuevo, desc: it.desc || '', order: products.length, folder: carpeta, files: fotos, imgs: []
+      });
+    });
+  }
+  addAll(JABONES, CARPETA_JABONES, false);
+  addAll(NUEVOS, CARPETA_NUEVOS, true);
 
-  products.forEach(function (p, i) { p.order = i; p.imgs = []; });
-  var TITLES = {
-    all: 'Jabones', 'new': 'Nuevos',
-    lenceria: 'Lencería', brasieles: 'Brasieles', blumeres: 'Blumeres', tangas: 'Tangas Hilos',
-    cremas: 'Cremas y Lociones', 'sets-cremas': 'Sets de Crema y Splash', 'cremas-solas': 'Cremas', splash: 'Body Splash'
-  };
-  /* "Cremas y lociones" muestra juntas las tres categorías de su submenú */
-  var GROUPS = { cremas: ['sets-cremas', 'cremas-solas', 'splash'] };
+  var TITLES = { all: 'Jabones', 'new': 'Nuevos' };
+  var GROUPS = {};
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
 
   function probe(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(src); }; i.onerror = function () { r(null); }; i.src = src; }); }
@@ -314,10 +319,16 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   hv.src = window.matchMedia('(max-width:960px)').matches ? 'hero.mp4' : 'hero-pc.mp4';
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
 
-  /* ---------- Photo slideshow ---------- */
-  var items = $$('#photoShow .show-item'), cur = 0, timer;
-  items.forEach(function (it, i) {
-    probe('foto' + (i + 1) + '.jpg').then(function (src) {
+  /* ---------- Carrusel de fotos ---------- */
+  var showBox = $('#photoShow'), items = [], cur = 0, timer;
+  CARRUSEL.forEach(function (f, i) {
+    var it = document.createElement('div');
+    it.className = 'show-item' + (i === 0 ? ' is-on' : '');
+    it.style.setProperty('--c', COLORES[i % COLORES.length]);
+    it.innerHTML = '<div class="bar"></div>';
+    showBox.insertBefore(it, $('.show-prev', showBox));
+    items.push(it);
+    probe(CARPETA_CARRUSEL + f).then(function (src) {
       if (!src) return;
       var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
       var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
@@ -326,12 +337,14 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   });
   function goShow(n) { items[cur].classList.remove('is-on'); cur = (n + items.length) % items.length; items[cur].classList.add('is-on'); }
   function restart() { clearInterval(timer); timer = setInterval(function () { goShow(cur + 1); }, 4500); }
-  $('.show-prev').addEventListener('click', function () { goShow(cur - 1); restart(); });
-  $('.show-next').addEventListener('click', function () { goShow(cur + 1); restart(); });
-  restart();
+  if (items.length) {
+    $('.show-prev').addEventListener('click', function () { goShow(cur - 1); restart(); });
+    $('.show-next').addEventListener('click', function () { goShow(cur + 1); restart(); });
+    restart();
+  } else { showBox.hidden = true; }
 
   /* ---------- Cart ---------- */
-  var cart = LS.get('sexygeorges_cart', []);
+  var cart = LS.get('sexygeorges_cart', []).filter(function (x) { return find(x.id); });
   function count() { return cart.reduce(function (s, x) { return s + (find(x.id) ? x.qty : 0); }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
   function save() {
@@ -358,7 +371,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     var box = $('#cart');
     /* Los productos automáticos se cargan después; hasta entonces no se borra nada del carrito */
     var shown = cart.filter(function (x) { return find(x.id); });
-    if (giftsReady) cart = shown;
+    cart = shown;
     if (!shown.length) {
       box.className = 'cart';
       box.innerHTML = '<h1>Tu carrito</h1><p>Tu carrito está vacío.</p><div class="cart-empty-actions"><a class="btn" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div>';
@@ -472,84 +485,14 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   save(); route();
 
-  /* Cargar fotos de los jabones si existen.
-     jabon1, jabon2, ... en .jpeg, .jpg, .png o .webp (la foto "jabon.jpeg" sin número
-     cuenta como jabon1). Opcional jabon1-2.jpeg y jabon1-3.jpeg para galería. */
-  var SOAP_EXT = ['jpeg', 'jpg', 'png', 'webp'];
-  function findSoap(n) {
-    var bases = n === 1 ? ['jabon1', 'jabon'] : ['jabon' + n], tries = [];
-    bases.forEach(function (b) { SOAP_EXT.forEach(function (e) { tries.push(b + '.' + e); }); });
-    return Promise.all(tries.map(probe)).then(function (r) {
-      var main = r.filter(Boolean)[0];
-      if (!main) return [];
-      var ext = main.split('.').pop();
-      return Promise.all([probe('jabon' + n + '-2.' + ext), probe('jabon' + n + '-3.' + ext)]).then(function (m) {
-        return [main].concat(m.filter(Boolean));
-      });
-    });
-  }
-  products.forEach(function (p, i) {
-    findSoap(p.n).then(function (imgs) {
-      p.imgs = imgs;
-      if (imgs.length) route();
+  /* Cargar las fotos de cada jabón desde su carpeta (si un archivo no existe, se ve el jabón de reemplazo) */
+  products.forEach(function (p) {
+    Promise.all(p.files.map(function (f) { return probe(p.folder + f); })).then(function (r) {
+      p.imgs = r.filter(Boolean);
+      if (p.imgs.length) route();
     });
   });
-
-  /* ---------- Productos automáticos: uno por cada foto con número ---------- */
-  var BODY_DEFAULT = { price: 4.5, color: '#c9b8ec', desc: 'Jabón artesanal para tu cuerpo.' };
-  var BODY_INFO = {
-    /* Opcional, ejemplo: 1: { name: 'Nombre del jabón', price: 5, desc: 'Descripción.' }, */
-  };
-
-  /* Categorías nuevas. Precio y descripción por defecto (cámbialos aquí) y, opcional,
-     datos por producto: INFO.lenceria[1] = { name: 'Conjunto rosa', price: 25, desc: 'Descripción.' }; */
-  var def = function (price, color, desc) { return { price: price, color: color, desc: desc }; };
-  var INFO = { lenceria: {}, brasier: {}, blumer: {}, tanga: {}, setcrema: {}, crema: {}, splash: {} };
-  var AUTO = [
-    ['cuerpo', 'body', BODY_INFO, BODY_DEFAULT, 'Jabón'],
-    ['lenceria', 'lenceria', INFO.lenceria, def(15, '#f0b9b0', 'Lencería delicada y cómoda.'), 'Lencería'],
-    ['brasier', 'brasieles', INFO.brasier, def(12, '#e6c2d0', 'Brasier cómodo con encaje suave.'), 'Brasier'],
-    ['blumer', 'blumeres', INFO.blumer, def(8, '#d9c7ee', 'Blumer suave y cómodo.'), 'Blumer'],
-    ['tanga', 'tangas', INFO.tanga, def(6, '#f2c96a', 'Tanga hilo de encaje.'), 'Tanga hilo'],
-    ['setcrema', 'sets-cremas', INFO.setcrema, def(18, '#b8d8c3', 'Set de crema y splash.'), 'Set crema + splash'],
-    ['crema', 'cremas-solas', INFO.crema, def(7, '#e6dac0', 'Crema corporal hidratante.'), 'Crema'],
-    ['splash', 'splash', INFO.splash, def(8, '#c9b8ec', 'Body splash con aroma suave.'), 'Body splash']
-  ];
-
-  function findAuto(prefix, n) {
-    return Promise.all(GIFT_EXT.map(function (e) { return probe(prefix + n + '.' + e); })).then(function (r) {
-      var main = r.filter(Boolean)[0];
-      if (!main) return null;
-      var ext = main.split('.').pop();
-      return Promise.all([probe(prefix + n + '-2.' + ext), probe(prefix + n + '-3.' + ext)]).then(function (more) {
-        return [main].concat(more.filter(Boolean));
-      });
-    });
-  }
-  function loadAuto(prefix, cat, infoMap, d, label, n, misses) {
-    if (misses >= GIFT_MAX_MISSES || n > GIFT_LIMIT) return Promise.resolve();
-    return findAuto(prefix, n).then(function (imgs) {
-      if (!imgs) return loadAuto(prefix, cat, infoMap, d, label, n + 1, misses + 1);
-      var info = infoMap[n] || {};
-      products.push({
-        id: prefix + n,
-        name: info.name || label + ' ' + n,
-        price: info.price != null ? info.price : d.price,
-        color: info.color || d.color,
-        cat: cat,
-        isNew: !!info.isNew,
-        desc: info.desc || d.desc,
-        order: products.length,
-        imgs: imgs
-      });
-      return loadAuto(prefix, cat, infoMap, d, label, n + 1, 0);
-    });
-  }
-  Promise.all(AUTO.map(function (a) {
-    return loadAuto(a[0], a[1], a[2], a[3], a[4], 1, 0);
-  })).catch(function () {}).then(function () { giftsReady = true; cart = cart.filter(function (x) { return find(x.id); }); save(); route(); });
 })();
-
 </script>
 </body>
 </html>
