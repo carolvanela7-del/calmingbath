@@ -247,6 +247,10 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <p class="copy-line">© 2026, <a href="#/">calming bath</a></p>
 </footer>
 
+<!-- // ya sabes //  CAMBIO 8 (ya lo hice): fotos.js es la lista de tus fotos, la crea actualizar-fotos.bat (doble clic).
+     Sirve para que la página conozca los nombres reales de tus fotos aunque la abras con doble clic.
+     Si no existe, no pasa nada. -->
+<script src="fotos.js" charset="utf-8" onerror="void 0"></script>
 <script>
 (function () {
   'use strict';
@@ -304,9 +308,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
      Ejemplo: 'jabondeavena': { nombre: 'Avena', precio: 5, desc: 'Suave y con avena.' } */
   var INFO = {};
 
-  /* Respaldo: solo se usa si no se puede leer la carpeta (por ejemplo, abriendo el archivo con doble clic) */
-  var RESPALDO_JABONES = ['jabondeavena.jpeg', 'jabon de miel.jpeg'];
-  var RESPALDO_NUEVOS = ['jabon de arroz.jpeg'];
+  /* Respaldo: // ya sabes //  CAMBIO 8: lo dejé vacío porque tenía nombres viejos que ya no existen y mostraba fotos rotas. */
+  var RESPALDO_JABONES = [];
+  var RESPALDO_NUEVOS = [];
 
   var COLORES = ['#c9b8ec', '#f2c96a', '#b8d8c3', '#f0b9b0', '#b58f73'];
   var products = [], ready = false;
@@ -354,13 +358,21 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
         return n.length ? n : Promise.reject('el servidor no muestra listado de la carpeta');
       });
     }
+    /* // ya sabes //  CAMBIO 8 (continuación): lee la lista fotos.js (funciona con doble clic y publicada, sin límites) */
+    function deLista() {
+      var l = window.FOTOS && window.FOTOS[dir];
+      if (!l) return Promise.reject('falta fotos.js (haz doble clic en actualizar-fotos.bat)');
+      var n = l.filter(function (f) { return IMG_RE.test(f); });
+      return n.length ? Promise.resolve(n) : Promise.reject('fotos.js no tiene fotos de ' + dir);
+    }
     /* // ya sabes //  CAMBIO 4 (ya lo hice): orden y memoria del listado
        1) Primero la carpeta del servidor (Live Server en tu compu: ve las fotos aunque no las hayas subido a GitHub).
        2) Si no, GitHub (página publicada).
        3) Si ambos fallan (por ejemplo, límite de GitHub), usa el último listado bueno guardado en el navegador.
        4) Si no hay ninguno, usa la lista RESPALDO. */
     var clave = 'cb_lista_' + dir;
-    return deServidor().catch(function (e) { why.push('servidor: ' + msg(e)); return deGithub(); })
+    return deServidor().catch(function (e) { why.push('servidor: ' + msg(e)); return deLista(); })
+      .catch(function (e) { why.push('fotos.js: ' + msg(e)); return deGithub(); })
       .then(function (n) { LS.set(clave, n); DIAG[dir] = ''; return n; }, function (e) {
         why.push('GitHub: ' + msg(e));
         var guardada = LS.get(clave, null);
