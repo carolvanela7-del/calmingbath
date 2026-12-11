@@ -267,8 +267,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
        carrusel/  -> fotos que pasan debajo del héroe
        hero-pc.mp4 (computadora) y hero.mp4 (celular) van sueltos junto a index.html
 
-     Para agregar un jabón: pon su foto en la carpeta y agrega una línea en la lista de abajo con el
-     nombre EXACTO del archivo. Fotos extra del mismo jabón: ponlas en "fotos" ['a.jpeg','a-2.jpeg']. */
+     Para agregar un jabón: SOLO pon su foto en la carpeta, con CUALQUIER nombre. Sale sola en la tienda.
+     (Ya no hay que escribir el nombre del archivo en este código.)
+     Fotos extra del mismo jabón: nombre.jpeg, nombre-2.jpeg, nombre-3.jpeg (se juntan en una galería). */
   var WHATSAPP = '50374437974';
 
   var CARPETA_JABONES = 'jabones/';
@@ -281,29 +282,88 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var GITHUB_REPO = 'carolvanela7-del/calmingbath';
   var CARRUSEL = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
 
-  var JABONES = [
-    { fotos: ['lavanda-avena.jpeg'], nombre: 'Lavanda y avena', precio: 4.5, desc: 'Barra suave de proceso en frío con avena y lavanda.' },
-    { fotos: ['cafe-canela.jpeg'], nombre: 'Café y canela', precio: 4.75, desc: 'Barra exfoliante con café molido.' }
-  ];
-  var NUEVOS = [
-    { fotos: ['naranja-miel.jpeg'], nombre: 'Naranja y miel', precio: 4.5, desc: 'Aroma cítrico brillante con un toque de miel.' }
-  ];
+  /* ============================================================================================
+     // ya sabes //  CAMBIO 1 (ya lo hice): JABONES AUTOMÁTICOS CON CUALQUIER NOMBRE
+     Antes: había que escribir en una lista el nombre EXACTO de cada foto (var JABONES / var NUEVOS).
+            Si el nombre no coincidía, la foto no salía y se veía el jabón de color de reemplazo.
+     Ahora: el código lee solo las carpetas jabones/ y nuevos/ y crea un producto por cada foto,
+            sin importar cómo se llame. Funciona así:
+              1) Publicada en GitHub (repo público) -> lee la carpeta con la API de GitHub.
+              2) En tu compu con Live Server        -> lee el listado de la carpeta del servidor.
+              3) Si no se puede leer ninguna        -> usa las listas RESPALDO de abajo.
+            El nombre del jabón sale del archivo (jabon-de-miel.jpeg -> "Jabon de miel").
+            Para un nombre/precio/descripción propios, usa INFO (opcional).
+     ============================================================================================ */
+
+  /* Valores por defecto para todo jabón nuevo (cámbialos aquí) */
+  var PRECIO = 4.5;
+  var DESC = 'Jabón artesanal hecho a mano.';
+
+  /* OPCIONAL: personalizar un jabón. La clave es el nombre del archivo SIN extensión.
+     Ejemplo: 'jabondeavena': { nombre: 'Avena', precio: 5, desc: 'Suave y con avena.' } */
+  var INFO = {};
+
+  /* Respaldo: solo se usa si no se puede leer la carpeta (por ejemplo, abriendo el archivo con doble clic) */
+  var RESPALDO_JABONES = ['jabondeavena.jpeg', 'jabon de miel.jpeg'];
+  var RESPALDO_NUEVOS = ['jabon de arroz.jpeg'];
 
   var COLORES = ['#c9b8ec', '#f2c96a', '#b8d8c3', '#f0b9b0', '#b58f73'];
-  var products = [];
+  var products = [], ready = false;
+  var IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
   function slug(f) { return f.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-  function addAll(lista, carpeta, nuevo) {
-    lista.forEach(function (it) {
-      var fotos = it.fotos || [it.foto];
-      products.push({
-        id: (nuevo ? 'n-' : 'j-') + slug(fotos[0]), name: it.nombre, price: it.precio,
-        color: it.color || COLORES[products.length % COLORES.length], cat: nuevo ? 'nuevos' : 'jabones',
-        isNew: nuevo, desc: it.desc || '', order: products.length, folder: carpeta, files: fotos, imgs: []
+  function titulo(f) {
+    var t = f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function ordenar(a) { return a.sort(function (x, y) { return x.localeCompare(y, 'es', { numeric: true }); }); }
+
+  /* Lee los nombres de los archivos de una carpeta: GitHub -> listado del servidor local -> respaldo */
+  function listar(carpeta, respaldo) {
+    var dir = carpeta.replace(/\/$/, '');
+    var http = /^https?:/.test(location.protocol);
+    function deGithub() {
+      if (!GITHUB_REPO || !http) return Promise.reject();
+      return fetch('https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + dir)
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (arr) {
+          var n = arr.filter(function (x) { return x.type === 'file' && IMG_RE.test(x.name); }).map(function (x) { return x.name; });
+          return n.length ? n : Promise.reject();
+        });
+    }
+    function deServidor() {
+      if (!http) return Promise.reject();
+      return fetch(carpeta).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+        var n = [], re = /href="([^"?#]+)"/gi, m;
+        while ((m = re.exec(html))) {
+          var f; try { f = decodeURIComponent(m[1]).split('/').pop(); } catch (e) { continue; }
+          if (IMG_RE.test(f) && n.indexOf(f) < 0) n.push(f);
+        }
+        return n.length ? n : Promise.reject();
+      });
+    }
+    return deGithub().catch(deServidor).catch(function () { return respaldo; }).then(ordenar);
+  }
+
+  /* Crea un producto por cada foto. Fotos extra del mismo jabón: nombre-2.jpeg, nombre-3.jpeg */
+  function cargar(carpeta, nuevo, respaldo) {
+    return listar(carpeta, respaldo).then(function (nombres) {
+      var base = function (f) { return f.replace(/\.[^.]+$/, ''); };
+      var bases = nombres.map(base);
+      nombres.filter(function (f) {
+        var m = base(f).match(/^(.*)-([2-9])$/);
+        return !(m && bases.indexOf(m[1]) > -1);
+      }).forEach(function (f) {
+        var b = base(f), info = INFO[b] || {};
+        var extras = nombres.filter(function (g) { return /^.+-[2-9]$/.test(base(g)) && base(g).replace(/-[2-9]$/, '') === b; });
+        products.push({
+          id: (nuevo ? 'n-' : 'j-') + slug(f), name: info.nombre || titulo(f), price: info.precio != null ? info.precio : PRECIO,
+          color: info.color || COLORES[products.length % COLORES.length], cat: nuevo ? 'nuevos' : 'jabones', isNew: nuevo,
+          desc: info.desc || DESC, order: products.length, folder: carpeta,
+          imgs: [f].concat(extras).map(function (x) { return carpeta + encodeURI(x); })
+        });
       });
     });
   }
-  addAll(JABONES, CARPETA_JABONES, false);
-  addAll(NUEVOS, CARPETA_NUEVOS, true);
 
   var TITLES = { all: 'Jabones', 'new': 'Nuevos' };
   var GROUPS = {};
@@ -364,7 +424,10 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
 
   /* ---------- Cart ---------- */
-  var cart = LS.get('sexygeorges_cart', []).filter(function (x) { return find(x.id); });
+  /* // ya sabes //  CAMBIO 2 (ya lo hice): antes aquí se filtraba el carrito con find(), pero los productos
+     ahora cargan después (al leer las carpetas), así que el carrito guardado se borraba solo.
+     Ahora se deja tal cual y se limpia únicamente cuando ya terminaron de cargar los productos. */
+  var cart = LS.get('sexygeorges_cart', []);
   function count() { return cart.reduce(function (s, x) { return s + (find(x.id) ? x.qty : 0); }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
   function save() {
@@ -391,7 +454,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     var box = $('#cart');
     /* Los productos automáticos se cargan después; hasta entonces no se borra nada del carrito */
     var shown = cart.filter(function (x) { return find(x.id); });
-    cart = shown;
+    /* // ya sabes //  CAMBIO 2 (continuación): solo se limpia el carrito cuando ready = true (productos ya cargados) */
+    if (ready) cart = shown;
     if (!shown.length) {
       box.className = 'cart';
       box.innerHTML = '<h1>Tu carrito</h1><p>Tu carrito está vacío.</p><div class="cart-empty-actions"><a class="btn" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div>';
@@ -505,13 +569,16 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   save(); route();
 
-  /* Cargar las fotos de cada jabón desde su carpeta (si un archivo no existe, se ve el jabón de reemplazo) */
-  products.forEach(function (p) {
-    Promise.all(p.files.map(function (f) { return probe(p.folder + f); })).then(function (r) {
-      p.imgs = r.filter(Boolean);
-      if (p.imgs.length) route();
-    });
-  });
+  /* ============================================================================================
+     // ya sabes //  CAMBIO 3 (ya lo hice): arranque de los jabones automáticos
+     Antes: aquí se probaba foto por foto con los nombres escritos a mano en la lista.
+     Ahora: se leen las carpetas jabones/ y nuevos/, se crean los productos con las fotos que
+            haya (cualquier nombre) y al terminar se marca ready = true y se redibuja la página.
+     ============================================================================================ */
+  Promise.all([
+    cargar(CARPETA_JABONES, false, RESPALDO_JABONES),
+    cargar(CARPETA_NUEVOS, true, RESPALDO_NUEVOS)
+  ]).then(function () { ready = true; save(); route(); });
 })();
 </script>
 </body>
