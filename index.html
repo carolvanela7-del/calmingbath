@@ -67,6 +67,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .show-prev{left:14px}.show-next{right:14px}
 .show-arrow:hover{color:var(--accent)}
 
+.diag{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;margin:0;padding:8px 12px;background:rgba(255,255,255,.92);color:#7a2b2b;font:12px/1.4 Figtree,sans-serif;border-radius:4px}
 /* Jabón de reemplazo */
 .bar{position:absolute;left:50%;top:50%;width:62%;height:34%;transform:translate(-50%,-50%) rotate(-5deg);border-radius:22px;background:var(--c,#ddd);box-shadow:inset 0 -10px 0 rgba(0,0,0,.09),inset 0 7px 0 rgba(255,255,255,.35)}
 
@@ -193,7 +194,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     <div class="copy">
       <h1>Calming Bath</h1>
       <p>Jabones en frío con aceites vegetales y aromas naturales</p>
-      <a class="btn" href="#/shop/all">Ver jabones</a>
+      <a class="btn" href="#/shop/all">Comprar jabones</a>
     </div>
   </section>
 
@@ -317,28 +318,40 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   function ordenar(a) { return a.sort(function (x, y) { return x.localeCompare(y, 'es', { numeric: true }); }); }
 
-  /* Lee los nombres de los archivos de una carpeta: GitHub -> listado del servidor local -> respaldo */
+  /* Lee los nombres de los archivos de una carpeta: servidor (Live Server) -> GitHub -> último listado guardado -> respaldo.
+     // ya sabes //  CAMBIO 6 (ya lo hice): si no se puede leer la carpeta, ahora la página LO DICE (DIAG) con el motivo
+     exacto, en vez de fallar callada. Así se ve por qué no salen las fotos (doble clic, límite de GitHub, repo privado...). */
+  var DIAG = {};
   function listar(carpeta, respaldo) {
     var dir = carpeta.replace(/\/$/, '');
     var http = /^https?:/.test(location.protocol);
+    var why = [];
+    var msg = function (e) { return (e && e.message) || e || 'error'; };
     function deGithub() {
-      if (!GITHUB_REPO || !http) return Promise.reject();
+      if (!GITHUB_REPO) return Promise.reject('no hay repositorio configurado');
+      if (!http) return Promise.reject('la página está abierta con doble clic; ábrela con Live Server o publicada');
       return fetch('https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + dir)
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (r) {
+          if (r.ok) return r.json();
+          return Promise.reject('GitHub respondió ' + r.status + (r.status === 403 ? ' (límite de consultas, espera un rato)' : r.status === 404 ? ' (repositorio privado o carpeta aún no subida con git push)' : ''));
+        })
         .then(function (arr) {
-          var n = arr.filter(function (x) { return x.type === 'file' && IMG_RE.test(x.name); }).map(function (x) { return x.name; });
-          return n.length ? n : Promise.reject();
+          var n = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.type === 'file' && IMG_RE.test(x.name); }).map(function (x) { return x.name; });
+          return n.length ? n : Promise.reject('la carpeta no tiene fotos en GitHub');
         });
     }
     function deServidor() {
-      if (!http) return Promise.reject();
-      return fetch(carpeta).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+      if (!http) return Promise.reject('la página está abierta con doble clic; ábrela con Live Server o publicada');
+      return fetch(carpeta).then(function (r) {
+        if (!r.ok) return Promise.reject('el servidor respondió ' + r.status);
+        return r.text();
+      }).then(function (html) {
         var n = [], re = /href="([^"?#]+)"/gi, m;
         while ((m = re.exec(html))) {
           var f; try { f = decodeURIComponent(m[1]).split('/').pop(); } catch (e) { continue; }
           if (IMG_RE.test(f) && n.indexOf(f) < 0) n.push(f);
         }
-        return n.length ? n : Promise.reject();
+        return n.length ? n : Promise.reject('el servidor no muestra listado de la carpeta');
       });
     }
     /* // ya sabes //  CAMBIO 4 (ya lo hice): orden y memoria del listado
@@ -347,9 +360,14 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
        3) Si ambos fallan (por ejemplo, límite de GitHub), usa el último listado bueno guardado en el navegador.
        4) Si no hay ninguno, usa la lista RESPALDO. */
     var clave = 'cb_lista_' + dir;
-    return deServidor().catch(deGithub)
-      .then(function (n) { LS.set(clave, n); return n; })
-      .catch(function () { return LS.get(clave, null) || respaldo; })
+    return deServidor().catch(function (e) { why.push('servidor: ' + msg(e)); return deGithub(); })
+      .then(function (n) { LS.set(clave, n); DIAG[dir] = ''; return n; }, function (e) {
+        why.push('GitHub: ' + msg(e));
+        var guardada = LS.get(clave, null);
+        DIAG[dir] = 'No pude leer la carpeta ' + dir + '/ (' + why.join(' | ') + '). Mostrando ' + (guardada ? 'la última lista guardada' : 'la lista de respaldo') + '.';
+        if (window.console) console.warn(DIAG[dir]);
+        return guardada || respaldo;
+      })
       .then(ordenar);
   }
 
@@ -421,7 +439,13 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
   /* // ya sabes //  CAMBIO 4 (continuación): el carrusel ahora usa el MISMO lector de carpetas que los jabones,
      así acepta cualquier nombre y extensión (foto1.jpeg, foto3.jpeg, lo que sea), no solo foto1.jpg... */
-  listar(CARPETA_CARRUSEL, CARRUSEL).then(montar);
+  listar(CARPETA_CARRUSEL, CARRUSEL).then(function (lista) {
+    montar(lista);
+    if (DIAG.carrusel) {
+      var av = document.createElement('p'); av.className = 'diag'; av.textContent = DIAG.carrusel;
+      showBox.appendChild(av);
+    }
+  });
 
   /* ---------- Cart ---------- */
   /* // ya sabes //  CAMBIO 2 (ya lo hice): antes aquí se filtraba el carrito con find(), pero los productos
