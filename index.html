@@ -341,7 +341,16 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
         return n.length ? n : Promise.reject();
       });
     }
-    return deGithub().catch(deServidor).catch(function () { return respaldo; }).then(ordenar);
+    /* // ya sabes //  CAMBIO 4 (ya lo hice): orden y memoria del listado
+       1) Primero la carpeta del servidor (Live Server en tu compu: ve las fotos aunque no las hayas subido a GitHub).
+       2) Si no, GitHub (página publicada).
+       3) Si ambos fallan (por ejemplo, límite de GitHub), usa el último listado bueno guardado en el navegador.
+       4) Si no hay ninguno, usa la lista RESPALDO. */
+    var clave = 'cb_lista_' + dir;
+    return deServidor().catch(deGithub)
+      .then(function (n) { LS.set(clave, n); return n; })
+      .catch(function () { return LS.get(clave, null) || respaldo; })
+      .then(ordenar);
   }
 
   /* Crea un producto por cada foto. Fotos extra del mismo jabón: nombre-2.jpeg, nombre-3.jpeg */
@@ -410,18 +419,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   $('.show-prev').addEventListener('click', function () { if (items.length) { goShow(cur - 1); restart(); } });
   $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
-  montar(CARRUSEL);
-  /* Leer los nombres reales de la carpeta carrusel/ desde GitHub */
-  if (GITHUB_REPO && window.fetch && /^https?:/.test(location.protocol)) {
-    fetch('https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + CARPETA_CARRUSEL.replace(/\/$/, ''))
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .then(function (arr) {
-        var nombres = arr.filter(function (x) { return x.type === 'file' && /\.(jpe?g|png|webp|gif|avif)$/i.test(x.name); })
-          .map(function (x) { return x.name; })
-          .sort(function (a, b) { return a.localeCompare(b, 'es', { numeric: true }); });
-        if (nombres.length) montar(nombres);
-      }).catch(function () {});
-  }
+  /* // ya sabes //  CAMBIO 4 (continuación): el carrusel ahora usa el MISMO lector de carpetas que los jabones,
+     así acepta cualquier nombre y extensión (foto1.jpeg, foto3.jpeg, lo que sea), no solo foto1.jpg... */
+  listar(CARPETA_CARRUSEL, CARRUSEL).then(montar);
 
   /* ---------- Cart ---------- */
   /* // ya sabes //  CAMBIO 2 (ya lo hice): antes aquí se filtraba el carrito con find(), pero los productos
