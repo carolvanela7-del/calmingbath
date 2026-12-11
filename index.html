@@ -275,6 +275,10 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var CARPETA_NUEVOS = 'nuevos/';
   var CARPETA_CARRUSEL = 'carrusel/';
 
+  /* Carrusel: las fotos de la carpeta carrusel/ salen solas con CUALQUIER nombre cuando la página
+     está publicada y el repositorio de GitHub es público. Si no se puede leer GitHub (por ejemplo
+     al abrir el archivo en tu compu), se usan estos nombres: */
+  var GITHUB_REPO = 'carolvanela7-del/calmingbath';
   var CARRUSEL = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
 
   var JABONES = [
@@ -321,27 +325,43 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Carrusel de fotos ---------- */
   var showBox = $('#photoShow'), items = [], cur = 0, timer;
-  CARRUSEL.forEach(function (f, i) {
-    var it = document.createElement('div');
-    it.className = 'show-item' + (i === 0 ? ' is-on' : '');
-    it.style.setProperty('--c', COLORES[i % COLORES.length]);
-    it.innerHTML = '<div class="bar"></div>';
-    showBox.insertBefore(it, $('.show-prev', showBox));
-    items.push(it);
-    probe(CARPETA_CARRUSEL + f).then(function (src) {
-      if (!src) return;
-      var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
-      var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
-      var b = $('.bar', it); if (b) b.remove(); it.appendChild(bg); it.appendChild(img);
-    });
-  });
   function goShow(n) { items[cur].classList.remove('is-on'); cur = (n + items.length) % items.length; items[cur].classList.add('is-on'); }
   function restart() { clearInterval(timer); timer = setInterval(function () { goShow(cur + 1); }, 4500); }
-  if (items.length) {
-    $('.show-prev').addEventListener('click', function () { goShow(cur - 1); restart(); });
-    $('.show-next').addEventListener('click', function () { goShow(cur + 1); restart(); });
-    restart();
-  } else { showBox.hidden = true; }
+  function montar(lista) {
+    clearInterval(timer);
+    items.forEach(function (it) { it.remove(); });
+    items = []; cur = 0;
+    lista.forEach(function (f, i) {
+      var it = document.createElement('div');
+      it.className = 'show-item' + (i === 0 ? ' is-on' : '');
+      it.style.setProperty('--c', COLORES[i % COLORES.length]);
+      it.innerHTML = '<div class="bar"></div>';
+      showBox.insertBefore(it, $('.show-prev', showBox));
+      items.push(it);
+      probe(CARPETA_CARRUSEL + encodeURI(f)).then(function (src) {
+        if (!src) return;
+        var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
+        var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
+        var b = $('.bar', it); if (b) b.remove(); it.appendChild(bg); it.appendChild(img);
+      });
+    });
+    showBox.hidden = !items.length;
+    if (items.length) restart();
+  }
+  $('.show-prev').addEventListener('click', function () { if (items.length) { goShow(cur - 1); restart(); } });
+  $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
+  montar(CARRUSEL);
+  /* Leer los nombres reales de la carpeta carrusel/ desde GitHub */
+  if (GITHUB_REPO && window.fetch && /^https?:/.test(location.protocol)) {
+    fetch('https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + CARPETA_CARRUSEL.replace(/\/$/, ''))
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (arr) {
+        var nombres = arr.filter(function (x) { return x.type === 'file' && /\.(jpe?g|png|webp|gif|avif)$/i.test(x.name); })
+          .map(function (x) { return x.name; })
+          .sort(function (a, b) { return a.localeCompare(b, 'es', { numeric: true }); });
+        if (nombres.length) montar(nombres);
+      }).catch(function () {});
+  }
 
   /* ---------- Cart ---------- */
   var cart = LS.get('sexygeorges_cart', []).filter(function (x) { return find(x.id); });
