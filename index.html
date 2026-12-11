@@ -439,13 +439,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
   /* // ya sabes //  CAMBIO 4 (continuación): el carrusel ahora usa el MISMO lector de carpetas que los jabones,
      así acepta cualquier nombre y extensión (foto1.jpeg, foto3.jpeg, lo que sea), no solo foto1.jpg... */
-  listar(CARPETA_CARRUSEL, CARRUSEL).then(function (lista) {
-    montar(lista);
-    if (DIAG.carrusel) {
-      var av = document.createElement('p'); av.className = 'diag'; av.textContent = DIAG.carrusel;
-      showBox.appendChild(av);
-    }
-  });
+  /* // ya sabes //  CAMBIO 7 (ya lo hice): quité el cuadro con el aviso de error. El motivo, si falla, solo sale
+     en la consola del navegador (F12), el visitante ya no ve nada. */
+  listar(CARPETA_CARRUSEL, CARRUSEL).then(montar);
 
   /* ---------- Cart ---------- */
   /* // ya sabes //  CAMBIO 2 (ya lo hice): antes aquí se filtraba el carrito con find(), pero los productos
