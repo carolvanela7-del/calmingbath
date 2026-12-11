@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title> Calming Bath</title>
-<meta name="claude:search" content="Tienda online Calming Bath de jabones artesanales hechos a mano. Se navega por inicio, tienda con jabones, carrito con pedido por WhatsApp, crear cuenta y sobre nosotros. Estilo crema y verde suave, tipo boutique.">
+<title>Calming Bath</title>
+<meta name="claude:search" content="Tienda online Calming Bath de jabones artesanales hechos a mano. Se navega por inicio, tienda con jabones y nuevos, carrito con pedido por WhatsApp y sobre nosotros. Estilo crema y verde suave, tipo boutique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Figtree:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -18,6 +18,8 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .announce{height:42px;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.pickbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:10px 20px;background:#fff6d6;font-size:13px}
+.pickbar .btn{height:34px;padding:0 16px}
 
 .site-header{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--h);padding:0 clamp(18px,4vw,56px);border-bottom:1px solid var(--line);background:var(--bg)}
 .logo{grid-column:2;font:300 clamp(28px,3vw,38px)/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;white-space:nowrap}
@@ -31,12 +33,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .dropdown a{display:block;padding:0 22px;font-size:14px;color:var(--mut);text-decoration:none;white-space:nowrap}
 .dropdown a:hover{color:var(--accent)}
 
-/* Submenú (Cremas y lociones) */
-.has-sub{position:relative}
-.has-sub>a::after{content:"›";float:right;margin-left:22px}
-.submenu{position:absolute;top:-19px;left:100%;min-width:210px;margin:0;padding:18px 0;list-style:none;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .2s}
-.has-sub:hover>.submenu,.has-sub:focus-within>.submenu{opacity:1;visibility:visible}
-
 .cart-link{grid-column:3;justify-self:end;position:relative;display:grid}
 .cart-link svg,.menu-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .badge{position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--btn);color:var(--btnink);font:600 10px/18px "Figtree",sans-serif;text-align:center}
@@ -46,7 +42,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .btn:hover{background:var(--accent);color:#fff}
 .form-msg{min-height:1.2em;margin:10px 0 0;font-size:13px;color:var(--accent)}
 
-/* Hero */
 .hero{position:relative;min-height:calc(100svh - 120px);overflow:hidden;background:var(--soft);color:#fff}
 .vid-bg{position:absolute;inset:-12%;background:radial-gradient(ellipse 30% 36% at 30% 40%,#c9b8ec,transparent),radial-gradient(ellipse 28% 38% at 68% 58%,#f2c96a,transparent),radial-gradient(ellipse 30% 30% at 52% 20%,#b8d8c3,transparent),#e6dac0;animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.12)}}
@@ -66,12 +61,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .show-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:56px;border:0;background:none;color:inherit;font-size:40px;cursor:pointer}
 .show-prev{left:14px}.show-next{right:14px}
 .show-arrow:hover{color:var(--accent)}
-
-.diag{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;margin:0;padding:8px 12px;background:rgba(255,255,255,.92);color:#7a2b2b;font:12px/1.4 Figtree,sans-serif;border-radius:4px}
-/* Jabón de reemplazo */
 .bar{position:absolute;left:50%;top:50%;width:62%;height:34%;transform:translate(-50%,-50%) rotate(-5deg);border-radius:22px;background:var(--c,#ddd);box-shadow:inset 0 -10px 0 rgba(0,0,0,.09),inset 0 7px 0 rgba(255,255,255,.35)}
 
-/* Listado */
 .listing{padding:26px clamp(20px,4vw,56px) 80px}
 .list-title{margin:0;text-align:center;font:400 clamp(26px,3vw,34px)/1.3 "Noto Serif",Georgia,serif}
 .sortbar{display:flex;justify-content:flex-end;margin:14px 0 26px}
@@ -86,7 +77,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .card:hover .card-name{color:var(--accent)}
 .empty{text-align:center;color:var(--mut);padding:60px 0}
 
-/* Producto */
 .product{padding:20px clamp(20px,3vw,40px) 100px}
 .crumbs{font-size:11px;color:var(--mut)}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--accent)}
@@ -107,7 +97,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .atc:hover{background:var(--btn);color:var(--btnink)}
 .pdesc{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--mut)}
 
-/* Carrito */
 .cart{padding:90px 20px 130px;text-align:center}
 .cart h1{margin:0 0 26px;font:400 clamp(30px,3.4vw,38px)/1.2 "Noto Serif",Georgia,serif}
 .cart.has-items{padding-top:60px;text-align:left}
@@ -126,24 +115,18 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .link{color:var(--accent);font-size:13px}
 .cart-empty-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
 
-/* About / cuenta */
 .info{padding:44px 20px 110px}
 .about-card{width:min(612px,100%);margin:36px auto 0;padding:clamp(36px,6vw,60px) clamp(18px,5vw,56px);background:var(--soft);text-align:center}
 .about-card .tag{margin:0;font-size:10px;letter-spacing:.32em;color:var(--accent)}
 .about-card h2{margin:30px 0 0;font:400 clamp(28px,5vw,40px)/1.25 "Noto Serif",Georgia,serif}
 .line{display:block;width:36px;height:1px;margin:30px auto 0;background:var(--accent)}
 .quote{margin:24px 0 0;font:italic 400 15px/2 "Noto Serif",Georgia,serif;color:var(--mut)}
-.form{width:min(462px,100%);margin:48px auto 0}
-.form label{display:block;margin:0 0 8px;font-size:13px;font-weight:500}
-.form input,.site-footer input{width:100%;height:50px;margin:0 0 22px;padding:0 16px;border:1px solid var(--line);border-radius:2px;background:#f8f3e8;color:var(--ink);font:400 15px "Figtree",sans-serif}
 
-/* Footer */
 .site-footer{background:var(--soft)}
 .foot-main{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:56px clamp(20px,5vw,64px) 50px}
 .foot-main h3{margin:0 0 18px;font:400 18px "Noto Serif",Georgia,serif}
 .foot-main p{margin:0 0 12px;font-size:13px;line-height:1.7}
-.foot-main .wa-btn{margin-top:14px}.foot-main form{max-width:300px;margin-top:20px}
-.foot-main input{height:43px;margin-bottom:10px}
+.foot-main .wa-btn{margin-top:14px}
 .copy-line{margin:0;padding:0 clamp(20px,5vw,64px) 36px;font-size:11px}
 
 @media (max-width:960px){
@@ -154,19 +137,21 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   .has-menu{height:auto}
   .dropdown{position:static;opacity:1;visibility:visible;border:0;padding:0 0 4px 14px;min-width:0}
   .dropdown a{padding:0}
-  .has-sub>a::after{display:none}
-  .submenu{position:static;opacity:1;visibility:visible;border:0;min-width:0;padding:10px 0 0 14px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pgrid{grid-template-columns:1fr}
   .foot-main{grid-template-columns:1fr}
 }
 @media (max-width:600px){.cart-row{grid-template-columns:64px 1fr auto}.cart-thumb{width:64px}.cart-price{grid-column:2;text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
 </style>
 </head>
 <body>
 <div class="announce">Bienvenido, envio gratis apartir de 4 jabones en adelante  </div>
+<!-- Solo aparece cuando abres el archivo con doble clic en tu compu (los visitantes no lo ven) -->
+<div class="pickbar" id="pickbar" hidden>
+  <button class="btn" id="pickBtn" type="button">Elegir carpeta del proyecto</button>
+  <span>Solo en tu compu: elige la carpeta ecommers-jabones para que la página lea tus fotos. Pulsa de nuevo si agregas fotos.</span>
+</div>
 
 <header class="site-header">
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
@@ -185,9 +170,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <a class="cart-link" href="#/cart" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
 </header>
 
-<!-- Home -->
 <div id="home">
-  <!-- Los .mp4 van sueltos junto a este index.html: hero-pc.mp4 (computadora) y hero.mp4 (celular) -->
+  <!-- hero-pc.mp4 (computadora) y hero.mp4 (celular) van sueltos junto a este index.html -->
   <section class="hero" id="heroBox" aria-label="Bienvenida">
     <div class="vid-bg" aria-hidden="true"></div>
     <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
@@ -197,15 +181,12 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       <a class="btn" href="#/shop/all">Comprar jabones</a>
     </div>
   </section>
-
-  <!-- Carrusel de fotos (debajo del héroe): las fotos van en la carpeta carrusel/ y se listan en el script -->
   <section class="hero slides" id="photoShow" aria-roledescription="carousel" aria-label="Fotos">
     <button class="show-arrow show-prev" type="button" aria-label="Foto anterior">&#8249;</button>
     <button class="show-arrow show-next" type="button" aria-label="Foto siguiente">&#8250;</button>
   </section>
 </div>
 
-<!-- Listado -->
 <main class="listing" id="products" hidden>
   <h1 class="list-title" id="listTitle">Jabones</h1>
   <div class="sortbar"><label><span class="sr-only">Ordenar por</span>
@@ -214,13 +195,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <p class="empty" id="empty" hidden>No se encontraron productos.</p>
 </main>
 
-<!-- Producto -->
 <main class="product" id="productView" hidden></main>
-
-<!-- Carrito -->
 <main class="cart" id="cart" hidden></main>
 
-<!-- About -->
 <main class="info" id="about" hidden>
   <h1 class="list-title">SOBRE NOSOTROS</h1>
   <section class="about-card">
@@ -247,10 +224,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <p class="copy-line">© 2026, <a href="#/">calming bath</a></p>
 </footer>
 
-<!-- // ya sabes //  CAMBIO 8 (ya lo hice): fotos.js es la lista de tus fotos, la crea actualizar-fotos.bat (doble clic).
-     Sirve para que la página conozca los nombres reales de tus fotos aunque la abras con doble clic.
-     Si no existe, no pasa nada. -->
-<script src="fotos.js" charset="utf-8" onerror="void 0"></script>
 <script>
 (function () {
   'use strict';
@@ -264,57 +237,25 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   };
 
   /* ===== CONFIGURA AQUÍ =====
-     WHATSAPP: tu número con código de país, sin signos (ej. '50370001234').
-
-     CARPETAS (junto a index.html):
-       jabones/   -> fotos de tus jabones (ponles el nombre que quieras)
-       nuevos/    -> fotos de los jabones nuevos (salen en la sección "Nuevos" y también en "Jabones")
-       carrusel/  -> fotos que pasan debajo del héroe
-       hero-pc.mp4 (computadora) y hero.mp4 (celular) van sueltos junto a index.html
-
-     Para agregar un jabón: SOLO pon su foto en la carpeta, con CUALQUIER nombre. Sale sola en la tienda.
-     (Ya no hay que escribir el nombre del archivo en este código.)
-     Fotos extra del mismo jabón: nombre.jpeg, nombre-2.jpeg, nombre-3.jpeg (se juntan en una galería). */
+     WHATSAPP: tu número con código de país, sin signos.
+     CARPETAS (junto a index.html): jabones/  nuevos/  carrusel/
+     hero-pc.mp4 y hero.mp4 van sueltos junto a index.html.
+     Para agregar un jabón: pon su foto en la carpeta con CUALQUIER nombre. Sale sola.
+     Fotos extra del mismo jabón: nombre.jpeg, nombre-2.jpeg, nombre-3.jpeg (galería). */
   var WHATSAPP = '50374437974';
-
-  var CARPETA_JABONES = 'jabones/';
-  var CARPETA_NUEVOS = 'nuevos/';
-  var CARPETA_CARRUSEL = 'carrusel/';
-
-  /* Carrusel: las fotos de la carpeta carrusel/ salen solas con CUALQUIER nombre cuando la página
-     está publicada y el repositorio de GitHub es público. Si no se puede leer GitHub (por ejemplo
-     al abrir el archivo en tu compu), se usan estos nombres: */
   var GITHUB_REPO = 'carolvanela7-del/calmingbath';
-  var CARRUSEL = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
-
-  /* ============================================================================================
-     // ya sabes //  CAMBIO 1 (ya lo hice): JABONES AUTOMÁTICOS CON CUALQUIER NOMBRE
-     Antes: había que escribir en una lista el nombre EXACTO de cada foto (var JABONES / var NUEVOS).
-            Si el nombre no coincidía, la foto no salía y se veía el jabón de color de reemplazo.
-     Ahora: el código lee solo las carpetas jabones/ y nuevos/ y crea un producto por cada foto,
-            sin importar cómo se llame. Funciona así:
-              1) Publicada en GitHub (repo público) -> lee la carpeta con la API de GitHub.
-              2) En tu compu con Live Server        -> lee el listado de la carpeta del servidor.
-              3) Si no se puede leer ninguna        -> usa las listas RESPALDO de abajo.
-            El nombre del jabón sale del archivo (jabon-de-miel.jpeg -> "Jabon de miel").
-            Para un nombre/precio/descripción propios, usa INFO (opcional).
-     ============================================================================================ */
-
-  /* Valores por defecto para todo jabón nuevo (cámbialos aquí) */
+  var CARPETA_JABONES = 'jabones/', CARPETA_NUEVOS = 'nuevos/', CARPETA_CARRUSEL = 'carrusel/';
   var PRECIO = 4.5;
   var DESC = 'Jabón artesanal hecho a mano.';
-
-  /* OPCIONAL: personalizar un jabón. La clave es el nombre del archivo SIN extensión.
-     Ejemplo: 'jabondeavena': { nombre: 'Avena', precio: 5, desc: 'Suave y con avena.' } */
+  /* OPCIONAL: nombre/precio/descripción propios. Clave = nombre del archivo SIN extensión.
+     Ejemplo: 'jabon de miel': { nombre: 'Miel', precio: 5, desc: 'Suave y con miel.' } */
   var INFO = {};
-
-  /* Respaldo: // ya sabes //  CAMBIO 8: lo dejé vacío porque tenía nombres viejos que ya no existen y mostraba fotos rotas. */
-  var RESPALDO_JABONES = [];
-  var RESPALDO_NUEVOS = [];
 
   var COLORES = ['#c9b8ec', '#f2c96a', '#b8d8c3', '#f0b9b0', '#b58f73'];
   var products = [], ready = false;
   var IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var http = /^https?:/.test(location.protocol);
+  var ruta = function (carpeta, f) { return carpeta + encodeURIComponent(f); };
   function slug(f) { return f.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
   function titulo(f) {
     var t = f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -322,70 +263,58 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   function ordenar(a) { return a.sort(function (x, y) { return x.localeCompare(y, 'es', { numeric: true }); }); }
 
-  /* Lee los nombres de los archivos de una carpeta: servidor (Live Server) -> GitHub -> último listado guardado -> respaldo.
-     // ya sabes //  CAMBIO 6 (ya lo hice): si no se puede leer la carpeta, ahora la página LO DICE (DIAG) con el motivo
-     exacto, en vez de fallar callada. Así se ve por qué no salen las fotos (doble clic, límite de GitHub, repo privado...). */
+  /* ===== LEER LAS CARPETAS (cualquier nombre de foto) =====
+     1) Publicada (GitHub Pages / Vercel): una sola consulta a GitHub con TODAS las carpetas.
+     2) Live Server en tu compu: lee el listado de la carpeta.
+     3) Doble clic (file:///): el navegador NO deja leer carpetas, por eso sale el botón amarillo
+        "Elegir carpeta del proyecto": lo pulsas una vez y la página guarda los nombres de tus fotos.
+     Si nada funciona, usa el último listado guardado. */
   var DIAG = {};
-  function listar(carpeta, respaldo) {
-    var dir = carpeta.replace(/\/$/, '');
-    var http = /^https?:/.test(location.protocol);
-    var why = [];
-    var msg = function (e) { return (e && e.message) || e || 'error'; };
-    function deGithub() {
-      if (!GITHUB_REPO) return Promise.reject('no hay repositorio configurado');
-      if (!http) return Promise.reject('la página está abierta con doble clic; ábrela con Live Server o publicada');
-      return fetch('https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + dir)
-        .then(function (r) {
-          if (r.ok) return r.json();
-          return Promise.reject('GitHub respondió ' + r.status + (r.status === 403 ? ' (límite de consultas, espera un rato)' : r.status === 404 ? ' (repositorio privado o carpeta aún no subida con git push)' : ''));
-        })
-        .then(function (arr) {
-          var n = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.type === 'file' && IMG_RE.test(x.name); }).map(function (x) { return x.name; });
-          return n.length ? n : Promise.reject('la carpeta no tiene fotos en GitHub');
-        });
-    }
-    function deServidor() {
-      if (!http) return Promise.reject('la página está abierta con doble clic; ábrela con Live Server o publicada');
-      return fetch(carpeta).then(function (r) {
-        if (!r.ok) return Promise.reject('el servidor respondió ' + r.status);
-        return r.text();
-      }).then(function (html) {
-        var n = [], re = /href="([^"?#]+)"/gi, m;
-        while ((m = re.exec(html))) {
-          var f; try { f = decodeURIComponent(m[1]).split('/').pop(); } catch (e) { continue; }
-          if (IMG_RE.test(f) && n.indexOf(f) < 0) n.push(f);
-        }
-        return n.length ? n : Promise.reject('el servidor no muestra listado de la carpeta');
+  var arbol = null;
+  function deGithub() {
+    if (!arbol) {
+      arbol = fetch('https://api.github.com/repos/' + GITHUB_REPO + '/git/trees/HEAD?recursive=1').then(function (r) {
+        if (r.ok) return r.json();
+        return Promise.reject('GitHub respondió ' + r.status + (r.status === 403 ? ' (límite de consultas, espera un rato)' : r.status === 404 ? ' (repo privado o falta git push)' : ''));
+      }).then(function (j) {
+        return (j.tree || []).filter(function (x) { return x.type === 'blob'; }).map(function (x) { return x.path; });
       });
     }
-    /* // ya sabes //  CAMBIO 8 (continuación): lee la lista fotos.js (funciona con doble clic y publicada, sin límites) */
-    function deLista() {
-      var l = window.FOTOS && window.FOTOS[dir];
-      if (!l) return Promise.reject('falta fotos.js (haz doble clic en actualizar-fotos.bat)');
-      var n = l.filter(function (f) { return IMG_RE.test(f); });
-      return n.length ? Promise.resolve(n) : Promise.reject('fotos.js no tiene fotos de ' + dir);
-    }
-    /* // ya sabes //  CAMBIO 4 (ya lo hice): orden y memoria del listado
-       1) Primero la carpeta del servidor (Live Server en tu compu: ve las fotos aunque no las hayas subido a GitHub).
-       2) Si no, GitHub (página publicada).
-       3) Si ambos fallan (por ejemplo, límite de GitHub), usa el último listado bueno guardado en el navegador.
-       4) Si no hay ninguno, usa la lista RESPALDO. */
-    var clave = 'cb_lista_' + dir;
-    return deServidor().catch(function (e) { why.push('servidor: ' + msg(e)); return deLista(); })
-      .catch(function (e) { why.push('fotos.js: ' + msg(e)); return deGithub(); })
-      .then(function (n) { LS.set(clave, n); DIAG[dir] = ''; return n; }, function (e) {
-        why.push('GitHub: ' + msg(e));
-        var guardada = LS.get(clave, null);
-        DIAG[dir] = 'No pude leer la carpeta ' + dir + '/ (' + why.join(' | ') + '). Mostrando ' + (guardada ? 'la última lista guardada' : 'la lista de respaldo') + '.';
-        if (window.console) console.warn(DIAG[dir]);
-        return guardada || respaldo;
-      })
-      .then(ordenar);
+    return arbol;
+  }
+  function deServidor(carpeta) {
+    return fetch(carpeta).then(function (r) {
+      if (!r.ok) return Promise.reject('el servidor respondió ' + r.status);
+      return r.text();
+    }).then(function (html) {
+      var n = [], re = /href="([^"?#]+)"/gi, m;
+      while ((m = re.exec(html))) {
+        var f; try { f = decodeURIComponent(m[1]).split('/').pop(); } catch (e) { continue; }
+        if (IMG_RE.test(f) && n.indexOf(f) < 0) n.push(f);
+      }
+      return n.length ? n : Promise.reject('el servidor no muestra listado');
+    });
+  }
+  function listar(carpeta) {
+    var dir = carpeta.replace(/\/$/, ''), clave = 'cb_lista_' + dir;
+    var fuente = !http ? Promise.reject('abierta con doble clic: pulsa "Elegir carpeta del proyecto"')
+      : deServidor(carpeta).catch(function () {
+        return deGithub().then(function (paths) {
+          var n = paths.filter(function (p) { return p.indexOf(dir + '/') === 0 && p.indexOf('/', dir.length + 1) < 0 && IMG_RE.test(p); })
+            .map(function (p) { return p.slice(dir.length + 1); });
+          return n.length ? n : Promise.reject('la carpeta ' + dir + '/ no tiene fotos en GitHub');
+        });
+      });
+    return fuente.then(function (n) { LS.set(clave, n); DIAG[dir] = ''; return n; }, function (e) {
+      DIAG[dir] = 'No pude leer ' + dir + '/ (' + (e && e.message || e) + ')';
+      if (window.console) console.warn(DIAG[dir]);
+      return LS.get(clave, []);
+    }).then(ordenar);
   }
 
-  /* Crea un producto por cada foto. Fotos extra del mismo jabón: nombre-2.jpeg, nombre-3.jpeg */
-  function cargar(carpeta, nuevo, respaldo) {
-    return listar(carpeta, respaldo).then(function (nombres) {
+  /* Un producto por foto. Fotos extra: nombre-2.jpeg, nombre-3.jpeg */
+  function cargar(carpeta, nuevo) {
+    return listar(carpeta).then(function (nombres) {
       var base = function (f) { return f.replace(/\.[^.]+$/, ''); };
       var bases = nombres.map(base);
       nombres.filter(function (f) {
@@ -397,15 +326,14 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
         products.push({
           id: (nuevo ? 'n-' : 'j-') + slug(f), name: info.nombre || titulo(f), price: info.precio != null ? info.precio : PRECIO,
           color: info.color || COLORES[products.length % COLORES.length], cat: nuevo ? 'nuevos' : 'jabones', isNew: nuevo,
-          desc: info.desc || DESC, order: products.length, folder: carpeta,
-          imgs: [f].concat(extras).map(function (x) { return carpeta + encodeURI(x); })
+          desc: info.desc || DESC, order: products.length,
+          imgs: [f].concat(extras).map(function (x) { return ruta(carpeta, x); })
         });
       });
     });
   }
 
   var TITLES = { all: 'Jabones', 'new': 'Nuevos' };
-  var GROUPS = {};
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
 
   function probe(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(src); }; i.onerror = function () { r(null); }; i.src = src; }); }
@@ -437,7 +365,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       it.innerHTML = '<div class="bar"></div>';
       showBox.insertBefore(it, $('.show-prev', showBox));
       items.push(it);
-      probe(CARPETA_CARRUSEL + encodeURI(f)).then(function (src) {
+      probe(ruta(CARPETA_CARRUSEL, f)).then(function (src) {
         if (!src) return;
         var img = new Image(); img.src = src; img.alt = ''; img.className = 'show-img';
         var bg = new Image(); bg.src = src; bg.alt = ''; bg.className = 'show-img-bg';
@@ -449,16 +377,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   $('.show-prev').addEventListener('click', function () { if (items.length) { goShow(cur - 1); restart(); } });
   $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
-  /* // ya sabes //  CAMBIO 4 (continuación): el carrusel ahora usa el MISMO lector de carpetas que los jabones,
-     así acepta cualquier nombre y extensión (foto1.jpeg, foto3.jpeg, lo que sea), no solo foto1.jpg... */
-  /* // ya sabes //  CAMBIO 7 (ya lo hice): quité el cuadro con el aviso de error. El motivo, si falla, solo sale
-     en la consola del navegador (F12), el visitante ya no ve nada. */
-  listar(CARPETA_CARRUSEL, CARRUSEL).then(montar);
 
-  /* ---------- Cart ---------- */
-  /* // ya sabes //  CAMBIO 2 (ya lo hice): antes aquí se filtraba el carrito con find(), pero los productos
-     ahora cargan después (al leer las carpetas), así que el carrito guardado se borraba solo.
-     Ahora se deja tal cual y se limpia únicamente cuando ya terminaron de cargar los productos. */
+  /* ---------- Carrito ---------- */
   var cart = LS.get('sexygeorges_cart', []);
   function count() { return cart.reduce(function (s, x) { return s + (find(x.id) ? x.qty : 0); }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
@@ -472,7 +392,6 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     if (f) f.qty++; else cart.push({ id: id, qty: 1 });
     save();
   }
-  /* Enlace a WhatsApp: con productos manda el pedido; sin productos manda un saludo general */
   function waUrl() {
     var lines = cart.filter(function (x) { return find(x.id); }).map(function (x) {
       var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')';
@@ -484,10 +403,8 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   function renderCart() {
     var box = $('#cart');
-    /* Los productos automáticos se cargan después; hasta entonces no se borra nada del carrito */
     var shown = cart.filter(function (x) { return find(x.id); });
-    /* // ya sabes //  CAMBIO 2 (continuación): solo se limpia el carrito cuando ready = true (productos ya cargados) */
-    if (ready) cart = shown;
+    if (ready) cart = shown; /* solo se limpia cuando ya cargaron los productos */
     if (!shown.length) {
       box.className = 'cart';
       box.innerHTML = '<h1>Tu carrito</h1><p>Tu carrito está vacío.</p><div class="cart-empty-actions"><a class="btn" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div>';
@@ -513,17 +430,11 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     save(); renderCart();
   });
 
-  /* ---------- Listing ---------- */
+  /* ---------- Listado ---------- */
   var filter = 'all';
-  function inFilter(p) {
-    if (filter === 'all') return true;
-    if (filter === 'new') return p.isNew;
-    var g = GROUPS[filter];
-    return g ? g.indexOf(p.cat) > -1 : p.cat === filter;
-  }
   function renderList() {
     $('#listTitle').textContent = TITLES[filter] || 'Jabones';
-    var list = products.filter(inFilter);
+    var list = products.filter(function (p) { return filter === 'new' ? p.isNew : true; });
     var s = $('#sort').value;
     if (s === 'newest') list.sort(function (a, b) { return (b.isNew - a.isNew) || (b.order - a.order); });
     else if (s === 'low') list.sort(function (a, b) { return a.price - b.price; });
@@ -536,7 +447,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   }
   $('#sort').addEventListener('change', renderList);
 
-  /* ---------- Product page ---------- */
+  /* ---------- Producto ---------- */
   var gi = 0, cp = null;
   function renderProduct(id) {
     var p = cp = find(id), box = $('#productView');
@@ -572,14 +483,12 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     }
   });
 
-  /* ---------- Forms ---------- */
-  var okEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-  /* ---------- Menu ---------- */
+  /* ---------- Menú ---------- */
   var nav = $('#nav'), mb = $('#menuBtn');
   mb.addEventListener('click', function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
 
-  /* ---------- Router ---------- */
+  /* ---------- Rutas ---------- */
   var PH = '';
   var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about') };
   function route() {
@@ -592,25 +501,40 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () { PH = ''; route(); });
-  /* Los enlaces #/ navegan siempre, aunque el navegador no dispare hashchange */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#/"]'); if (!a) return;
     e.preventDefault(); PH = a.getAttribute('href'); route();
     try { location.hash = PH; } catch (err) {}
   });
 
-  save(); route();
+  /* ---------- Arranque ---------- */
+  function cargarTodo() {
+    products = []; ready = false;
+    Promise.all([cargar(CARPETA_JABONES, false), cargar(CARPETA_NUEVOS, true)])
+      .then(function () { ready = true; save(); route(); });
+    listar(CARPETA_CARRUSEL).then(montar);
+  }
 
-  /* ============================================================================================
-     // ya sabes //  CAMBIO 3 (ya lo hice): arranque de los jabones automáticos
-     Antes: aquí se probaba foto por foto con los nombres escritos a mano en la lista.
-     Ahora: se leen las carpetas jabones/ y nuevos/, se crean los productos con las fotos que
-            haya (cualquier nombre) y al terminar se marca ready = true y se redibuja la página.
-     ============================================================================================ */
-  Promise.all([
-    cargar(CARPETA_JABONES, false, RESPALDO_JABONES),
-    cargar(CARPETA_NUEVOS, true, RESPALDO_NUEVOS)
-  ]).then(function () { ready = true; save(); route(); });
+  /* Botón solo para doble clic en tu compu: lee los nombres de las 3 carpetas y los guarda */
+  if (!http && window.showDirectoryPicker) {
+    $('#pickbar').hidden = false;
+    $('#pickBtn').addEventListener('click', async function () {
+      try {
+        var root = await window.showDirectoryPicker();
+        for (var d of ['jabones', 'nuevos', 'carrusel']) {
+          var out = [];
+          try {
+            var h = await root.getDirectoryHandle(d);
+            for await (var e of h.values()) if (e.kind === 'file' && IMG_RE.test(e.name)) out.push(e.name);
+          } catch (err) {}
+          LS.set('cb_lista_' + d, out);
+        }
+        cargarTodo();
+      } catch (err) {}
+    });
+  }
+
+  save(); route(); cargarTodo();
 })();
 </script>
 </body>
