@@ -8,145 +8,746 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Figtree:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<!-- DE AQUÍ HASTA </style> ESTÁ EL CSS: colores, tamaños y aspecto de la página -->
 <style>
-:root{--bg:#f1e9d8;--ink:#1d2b25;--mut:#5b6b63;--line:#d8ccb1;--soft:#e6dac0;--accent:#4f7d66;--btn:#1d2b25;--btnink:#fff;--h:78px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:border-box}
-html{background:#f1e9d8;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:#f1e9d8;color:var(--ink);font-family:"Figtree","Helvetica Neue",Arial,sans-serif}
-a{color:inherit}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.announce{height:42px;display:grid;place-items:center;background:var(--soft);font-size:14px}
-
-.site-header{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--h);padding:0 clamp(18px,4vw,56px);border-bottom:1px solid var(--line);background:var(--bg)}
-.logo{grid-column:2;font:300 clamp(28px,3vw,38px)/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;white-space:nowrap}
-nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%}
-.nav-link{display:flex;align-items:center;height:100%;font-size:14px;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
-.nav-link:hover,.has-menu:focus-within .nav-link{color:var(--accent);border-color:var(--accent)}
-.has-menu{position:relative;height:100%}
-.dropdown{position:absolute;top:100%;left:-20px;min-width:230px;margin:0;padding:18px 0;list-style:none;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .2s}
-.has-menu:hover .dropdown,.has-menu:focus-within .dropdown{opacity:1;visibility:visible}
-.dropdown li+li{margin-top:10px}
-.dropdown a{display:block;padding:0 22px;font-size:14px;color:var(--mut);text-decoration:none;white-space:nowrap}
-.dropdown a:hover{color:var(--accent)}
-
-.cart-link{grid-column:3;justify-self:end;position:relative;display:grid}
-.cart-link svg,.menu-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.badge{position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--btn);color:var(--btnink);font:600 10px/18px "Figtree",sans-serif;text-align:center}
-.menu-btn{display:none;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-
-.btn{display:inline-grid;place-items:center;height:43px;padding:0 28px;border:0;border-radius:3px;cursor:pointer;background:var(--btn);color:var(--btnink);font:500 12px/1 "Figtree",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .2s}
-.btn:hover{background:var(--accent);color:#fff}
-.form-msg{min-height:1.2em;margin:10px 0 0;font-size:13px;color:var(--accent)}
-
-.hero{position:relative;min-height:calc(100svh - 120px);overflow:hidden;background:var(--soft);color:#fff}
-.vid-bg{position:absolute;inset:-12%;background:radial-gradient(ellipse 30% 36% at 30% 40%,#c9b8ec,transparent),radial-gradient(ellipse 28% 38% at 68% 58%,#f2c96a,transparent),radial-gradient(ellipse 30% 30% at 52% 20%,#b8d8c3,transparent),#e6dac0;animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.12)}}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .6s}
-.hero.has-video .hero-video{opacity:1}
-.hero.has-video::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,0) 45%)}
-.hero.has-video .vid-bg{display:none}
-.copy{position:absolute;z-index:2;left:0;right:0;bottom:12%;padding:0 20px;text-align:center;color:#1d2b25;text-shadow:0 1px 14px rgba(255,255,255,.5)}
-.hero.has-video .copy{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
-.copy h1{margin:0 auto;max-width:14ch;font:400 clamp(38px,7vw,92px)/1.05 "Noto Serif",Georgia,serif}
-.copy p{margin:20px 0 26px;font:italic 400 clamp(16px,1.7vw,20px) "Noto Serif",Georgia,serif}
-.slides{min-height:calc(100svh - 120px);color:#1d2b25}
-.show-item{position:absolute;inset:0;background:var(--soft);opacity:0;transition:opacity 1s;overflow:hidden}
-.show-item.is-on{opacity:1}
-.show-img-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) brightness(.85)}
-.show-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.show-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:56px;border:0;background:none;color:inherit;font-size:40px;cursor:pointer}
-.show-prev{left:14px}.show-next{right:14px}
-.show-arrow:hover{color:var(--accent)}
-.bar{position:absolute;left:50%;top:50%;width:62%;height:34%;transform:translate(-50%,-50%) rotate(-5deg);border-radius:22px;background:var(--c,#ddd);box-shadow:inset 0 -10px 0 rgba(0,0,0,.09),inset 0 7px 0 rgba(255,255,255,.35)}
-
-.listing{padding:26px clamp(20px,4vw,56px) 80px}
-.list-title{margin:0;text-align:center;font:400 clamp(26px,3vw,34px)/1.3 "Noto Serif",Georgia,serif}
-.sortbar{display:flex;justify-content:flex-end;margin:14px 0 26px}
-.sortbar select{border:0;background:transparent;color:var(--mut);font:500 14px "Figtree",sans-serif;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
-.card{color:inherit;text-decoration:none}
-.card-img{position:relative;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .28s}
-.slide.is-on{opacity:1}
-.card-name{display:block;margin-top:12px;text-align:center;font-size:14px}
-.card-price{display:block;margin-top:4px;text-align:center;font-size:14px;color:var(--mut)}
-.card:hover .card-name{color:var(--accent)}
-.empty{text-align:center;color:var(--mut);padding:60px 0}
-
-.product{padding:20px clamp(20px,3vw,40px) 100px}
-.crumbs{font-size:11px;color:var(--mut)}
-.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--accent)}
-.crumbs .cur{color:var(--accent)}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);max-width:1100px;margin:30px auto 0;align-items:start}
-.gal-stage{position:relative;width:min(100%,520px);margin:0 auto;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
-.gslide{position:absolute;inset:0;opacity:0;transition:opacity .25s}
-.gslide.is-on{opacity:1}
-.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:44px;border:0;background:none;color:#333;font-size:30px;cursor:pointer;z-index:2}
-.gal-p{left:4px}.gal-n{right:4px}
-.thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-.thumb{position:relative;width:54px;aspect-ratio:3/4;padding:0;border:0;background:var(--soft);overflow:hidden;cursor:pointer;opacity:.7}
-.thumb.is-cur{opacity:1;outline:2px solid var(--ink)}
-.thumb .bar{width:70%;height:30%}
-.ptitle{margin:0;font:400 clamp(28px,3.1vw,38px)/1.18 "Noto Serif",Georgia,serif}
-.pprice{margin:18px 0 0;font:600 18px "Figtree",sans-serif;color:var(--mut)}
-.atc{display:block;width:100%;height:48px;margin-top:26px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font:500 11px "Figtree",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.atc:hover{background:var(--btn);color:var(--btnink)}
-.pdesc{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--mut)}
-.ing{margin:10px 0 0;padding-left:18px}
-
-.cart{padding:90px 20px 130px;text-align:center}
-.cart h1{margin:0 0 26px;font:400 clamp(30px,3.4vw,38px)/1.2 "Noto Serif",Georgia,serif}
-.cart.has-items{padding-top:60px;text-align:left}
-.cart-full{width:min(760px,100%);margin:0 auto}
-.cart-full h1{text-align:center}
-.cart-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.cart-row{display:grid;grid-template-columns:76px 1fr auto 78px 24px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.cart-thumb{display:block;position:relative;width:76px;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
-.cart-info{display:grid;gap:4px;font-size:14px}
-.cart-info small{color:var(--mut);font-size:12px}
-.qty{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);padding:2px 8px;font-size:13px}
-.qty button,.cart-del{border:0;background:none;color:inherit;cursor:pointer;font-size:16px;padding:4px}
-.cart-price{text-align:right;font-weight:600;font-size:14px}
-.cart-total{display:flex;justify-content:space-between;margin-top:22px}
-.cart-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
-.link{color:var(--accent);font-size:13px}
-.cart-empty-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
-
-.info{padding:44px 20px 110px}
-.about-card{width:min(612px,100%);margin:36px auto 0;padding:clamp(36px,6vw,60px) clamp(18px,5vw,56px);background:var(--soft);text-align:center}
-.about-card .tag{margin:0;font-size:10px;letter-spacing:.32em;color:var(--accent)}
-.about-card h2{margin:30px 0 0;font:400 clamp(28px,5vw,40px)/1.25 "Noto Serif",Georgia,serif}
-.line{display:block;width:36px;height:1px;margin:30px auto 0;background:var(--accent)}
-.quote{margin:24px 0 0;font:italic 400 15px/2 "Noto Serif",Georgia,serif;color:var(--mut)}
-
-.site-footer{background:var(--soft)}
-.foot-main{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:56px clamp(20px,5vw,64px) 50px}
-.foot-main h3{margin:0 0 18px;font:400 18px "Noto Serif",Georgia,serif}
-.foot-main p{margin:0 0 12px;font-size:13px;line-height:1.7}
-.foot-main .wa-btn{margin-top:14px}
-.copy-line{margin:0;padding:0 clamp(20px,5vw,64px) 36px;font-size:11px}
-
-@media (max-width:960px){
-  .menu-btn{display:grid;grid-column:1;grid-row:1}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;height:auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px}
-  nav.open{display:flex}
-  .nav-link{height:auto;padding:12px 0;border:0}
-  .has-menu{height:auto}
-  .dropdown{position:static;opacity:1;visibility:visible;border:0;padding:0 0 4px 14px;min-width:0}
-  .dropdown a{padding:0}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pgrid{grid-template-columns:1fr}
-  .foot-main{grid-template-columns:1fr}
+:root {
+  --bg: #f1e9d8;
+  --ink: #1d2b25;
+  --mut: #5b6b63;
+  --line: #d8ccb1;
+  --soft: #e6dac0;
+  --accent: #4f7d66;
+  --btn: #1d2b25;
+  --btnink: #fff;
+  --h: 78px;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);   /* espacio por DENTRO, arriba */
+  padding-bottom: env(safe-area-inset-bottom,0px);
 }
-@media (max-width:600px){.cart-row{grid-template-columns:64px 1fr auto}.cart-thumb{width:64px}.cart-price{grid-column:2;text-align:left}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*,*::before,*::after {
+  box-sizing: border-box;
+}
+html {
+  background: #f1e9d8;   /* color o fondo */
+  scroll-padding-top: env(safe-area-inset-top,0px);
+}
+body {
+  margin: 0;   /* espacio por FUERA de la caja */
+  background: #f1e9d8;   /* color o fondo */
+  color: var(--ink);   /* color del texto */
+  font-family: "Figtree","Helvetica Neue",Arial,sans-serif;   /* tipo de letra */
+}
+a {
+  color: inherit;   /* color del texto */
+}
+[hidden] {
+  display: none!important;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  width: 1px;   /* ancho */
+  height: 1px;   /* alto */
+  overflow: hidden;   /* lo que se sale de la caja */
+  clip: rect(0 0 0 0);
+  white-space: nowrap;   /* nowrap = no partir el texto */
+}
+.announce {
+  height: 42px;   /* alto */
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  place-items: center;
+  background: var(--soft);   /* color o fondo */
+  font-size: 14px;   /* tamaño de la letra */
+}
+.site-header {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  z-index: 5;   /* qué queda encima (número más alto) */
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  grid-template-columns: 1fr auto 1fr;   /* columnas y su ancho */
+  align-items: center;   /* alinea de arriba a abajo */
+  height: var(--h);   /* alto */
+  padding: 0 clamp(18px,4vw,56px);   /* espacio por DENTRO de la caja */
+  border-bottom: 1px solid var(--line);   /* borde de abajo */
+  background: var(--bg);   /* color o fondo */
+}
+.logo {
+  grid-column: 2;   /* en qué columna va */
+  font: 300 clamp(28px,3vw,38px)/1 "Cormorant Garamond",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+  text-decoration: none;   /* subrayado (none = sin) */
+  white-space: nowrap;   /* nowrap = no partir el texto */
+}
+nav {
+  grid-column: 1;   /* en qué columna va */
+  grid-row: 1;
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  gap: clamp(16px,2.4vw,36px);   /* espacio entre elementos */
+  height: 100%;   /* alto */
+}
+.nav-link {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  align-items: center;   /* alinea de arriba a abajo */
+  height: 100%;   /* alto */
+  font-size: 14px;   /* tamaño de la letra */
+  text-decoration: none;   /* subrayado (none = sin) */
+  white-space: nowrap;   /* nowrap = no partir el texto */
+  border-bottom: 2px solid transparent;   /* borde de abajo */
+}
+.nav-link:hover,.has-menu:focus-within .nav-link {
+  color: var(--accent);   /* color del texto */
+  border-color: var(--accent);
+}
+.has-menu {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  height: 100%;   /* alto */
+}
+.dropdown {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  top: 100%;   /* distancia desde arriba */
+  left: -20px;   /* distancia desde la izquierda */
+  min-width: 230px;   /* ancho mínimo */
+  margin: 0;   /* espacio por FUERA de la caja */
+  padding: 18px 0;   /* espacio por DENTRO de la caja */
+  list-style: none;
+  background: var(--bg);   /* color o fondo */
+  border: 1px solid var(--line);   /* borde */
+  opacity: 0;   /* transparencia: 0 = invisible */
+  visibility: hidden;
+  transition: opacity .2s;   /* animación suave al cambiar */
+}
+.has-menu:hover .dropdown,.has-menu:focus-within .dropdown {
+  opacity: 1;   /* transparencia: 0 = invisible */
+  visibility: visible;
+}
+.dropdown li+li {
+  margin-top: 10px;   /* espacio por FUERA, arriba */
+}
+.dropdown a {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  padding: 0 22px;   /* espacio por DENTRO de la caja */
+  font-size: 14px;   /* tamaño de la letra */
+  color: var(--mut);   /* color del texto */
+  text-decoration: none;   /* subrayado (none = sin) */
+  white-space: nowrap;   /* nowrap = no partir el texto */
+}
+.dropdown a:hover {
+  color: var(--accent);   /* color del texto */
+}
+.cart-link {
+  grid-column: 3;   /* en qué columna va */
+  justify-self: end;
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+}
+.cart-link svg,.menu-btn svg {
+  width: 26px;   /* ancho */
+  height: 26px;   /* alto */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  top: -7px;   /* distancia desde arriba */
+  right: -9px;   /* distancia desde la derecha */
+  min-width: 18px;   /* ancho mínimo */
+  height: 18px;   /* alto */
+  padding: 0 5px;   /* espacio por DENTRO de la caja */
+  border-radius: 9px;   /* esquinas redondeadas */
+  background: var(--btn);   /* color o fondo */
+  color: var(--btnink);   /* color del texto */
+  font: 600 10px/18px "Figtree",sans-serif;   /* letra: grosor, tamaño y tipo */
+  text-align: center;   /* alineación del texto */
+}
+.menu-btn {
+  display: none;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  padding: 0;   /* espacio por DENTRO de la caja */
+  border: 0;   /* borde */
+  background: none;   /* color o fondo */
+  color: inherit;   /* color del texto */
+  cursor: pointer;   /* forma del mouse */
+}
+.btn {
+  display: inline-grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  place-items: center;
+  height: 43px;   /* alto */
+  padding: 0 28px;   /* espacio por DENTRO de la caja */
+  border: 0;   /* borde */
+  border-radius: 3px;   /* esquinas redondeadas */
+  cursor: pointer;   /* forma del mouse */
+  background: var(--btn);   /* color o fondo */
+  color: var(--btnink);   /* color del texto */
+  font: 500 12px/1 "Figtree",sans-serif;   /* letra: grosor, tamaño y tipo */
+  letter-spacing: .08em;   /* espacio entre letras */
+  text-transform: uppercase;
+  text-decoration: none;   /* subrayado (none = sin) */
+  transition: background-color .2s;   /* animación suave al cambiar */
+}
+.btn:hover {
+  background: var(--accent);   /* color o fondo */
+  color: #fff;   /* color del texto */
+}
+.form-msg {
+  min-height: 1.2em;   /* alto mínimo */
+  margin: 10px 0 0;   /* espacio por FUERA de la caja */
+  font-size: 13px;   /* tamaño de la letra */
+  color: var(--accent);   /* color del texto */
+}
+.hero {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  min-height: calc(100svh - 120px);   /* alto mínimo */
+  overflow: hidden;   /* lo que se sale de la caja */
+  background: var(--soft);   /* color o fondo */
+  color: #fff;   /* color del texto */
+}
+.vid-bg {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: -12%;   /* distancia a los 4 bordes */
+  background: radial-gradient(ellipse 30% 36% at 30% 40%,#c9b8ec,transparent),radial-gradient(ellipse 28% 38% at 68% 58%,#f2c96a,transparent),radial-gradient(ellipse 30% 30% at 52% 20%,#b8d8c3,transparent),#e6dac0;   /* color o fondo */
+  animation: drift 16s ease-in-out infinite alternate;   /* animación que se repite sola */
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-3%,-2%,0) scale(1);   /* mover, girar o agrandar */
+  }
+  to {
+    transform: translate3d(3%,2%,0) scale(1.12);   /* mover, girar o agrandar */
+  }
+}
+.hero-video {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  width: 100%;   /* ancho */
+  height: 100%;   /* alto */
+  object-fit: cover;   /* cómo se ajusta la foto */
+  object-position: center;
+  opacity: 0;   /* transparencia: 0 = invisible */
+  transition: opacity .6s;   /* animación suave al cambiar */
+}
+.hero.has-video .hero-video {
+  opacity: 1;   /* transparencia: 0 = invisible */
+}
+.hero.has-video::after {
+  content: "";
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  z-index: 1;   /* qué queda encima (número más alto) */
+  pointer-events: none;
+  background: linear-gradient(to top,rgba(0,0,0,.38),rgba(0,0,0,0) 45%);   /* color o fondo */
+}
+.hero.has-video .vid-bg {
+  display: none;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+}
+.copy {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  z-index: 2;   /* qué queda encima (número más alto) */
+  left: 0;   /* distancia desde la izquierda */
+  right: 0;   /* distancia desde la derecha */
+  bottom: 12%;   /* distancia desde abajo */
+  padding: 0 20px;   /* espacio por DENTRO de la caja */
+  text-align: center;   /* alineación del texto */
+  color: #1d2b25;   /* color del texto */
+  text-shadow: 0 1px 14px rgba(255,255,255,.5);   /* sombra del texto */
+}
+.hero.has-video .copy {
+  color: #fff;   /* color del texto */
+  text-shadow: 0 1px 14px rgba(0,0,0,.45);   /* sombra del texto */
+}
+.copy h1 {
+  margin: 0 auto;   /* espacio por FUERA de la caja */
+  max-width: 14ch;   /* ancho máximo */
+  font: 400 clamp(38px,7vw,92px)/1.05 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.copy p {
+  margin: 20px 0 26px;   /* espacio por FUERA de la caja */
+  font: italic 400 clamp(16px,1.7vw,20px) "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.slides {
+  min-height: calc(100svh - 120px);   /* alto mínimo */
+  color: #1d2b25;   /* color del texto */
+}
+.show-item {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  background: var(--soft);   /* color o fondo */
+  opacity: 0;   /* transparencia: 0 = invisible */
+  transition: opacity 1s;   /* animación suave al cambiar */
+  overflow: hidden;   /* lo que se sale de la caja */
+}
+.show-item.is-on {
+  opacity: 1;   /* transparencia: 0 = invisible */
+}
+.show-img-bg {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: -30px;   /* distancia a los 4 bordes */
+  width: calc(100% + 60px);   /* ancho */
+  height: calc(100% + 60px);   /* alto */
+  object-fit: cover;   /* cómo se ajusta la foto */
+  filter: blur(24px) brightness(.85);
+}
+.show-img {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  width: 100%;   /* ancho */
+  height: 100%;   /* alto */
+  object-fit: contain;   /* cómo se ajusta la foto */
+}
+.show-arrow {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  top: 50%;   /* distancia desde arriba */
+  z-index: 3;   /* qué queda encima (número más alto) */
+  transform: translateY(-50%);   /* mover, girar o agrandar */
+  width: 44px;   /* ancho */
+  height: 56px;   /* alto */
+  border: 0;   /* borde */
+  background: none;   /* color o fondo */
+  color: inherit;   /* color del texto */
+  font-size: 40px;   /* tamaño de la letra */
+  cursor: pointer;   /* forma del mouse */
+}
+.show-prev {
+  left: 14px;   /* distancia desde la izquierda */
+}
+.show-next {
+  right: 14px;   /* distancia desde la derecha */
+}
+.show-arrow:hover {
+  color: var(--accent);   /* color del texto */
+}
+.bar {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  left: 50%;   /* distancia desde la izquierda */
+  top: 50%;   /* distancia desde arriba */
+  width: 62%;   /* ancho */
+  height: 34%;   /* alto */
+  transform: translate(-50%,-50%) rotate(-5deg);   /* mover, girar o agrandar */
+  border-radius: 22px;   /* esquinas redondeadas */
+  background: var(--c,#ddd);   /* color o fondo */
+  box-shadow: inset 0 -10px 0 rgba(0,0,0,.09),inset 0 7px 0 rgba(255,255,255,.35);   /* sombra de la caja */
+}
+.listing {
+  padding: 26px clamp(20px,4vw,56px) 80px;   /* espacio por DENTRO de la caja */
+}
+.list-title {
+  margin: 0;   /* espacio por FUERA de la caja */
+  text-align: center;   /* alineación del texto */
+  font: 400 clamp(26px,3vw,34px)/1.3 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.sortbar {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  justify-content: flex-end;   /* alinea de izquierda a derecha */
+  margin: 14px 0 26px;   /* espacio por FUERA de la caja */
+}
+.sortbar select {
+  border: 0;   /* borde */
+  background: transparent;   /* color o fondo */
+  color: var(--mut);   /* color del texto */
+  font: 500 14px "Figtree",sans-serif;   /* letra: grosor, tamaño y tipo */
+  cursor: pointer;   /* forma del mouse */
+}
+.grid {
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  grid-template-columns: repeat(4,minmax(0,1fr));   /* columnas y su ancho */
+  gap: 28px 22px;   /* espacio entre elementos */
+}
+.card {
+  color: inherit;   /* color del texto */
+  text-decoration: none;   /* subrayado (none = sin) */
+}
+.card-img {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  aspect-ratio: 3/4;   /* proporción ancho/alto */
+  background: var(--soft);   /* color o fondo */
+  overflow: hidden;   /* lo que se sale de la caja */
+}
+.slide {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  opacity: 0;   /* transparencia: 0 = invisible */
+  transition: opacity .28s;   /* animación suave al cambiar */
+}
+.slide.is-on {
+  opacity: 1;   /* transparencia: 0 = invisible */
+}
+.card-name {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  margin-top: 12px;   /* espacio por FUERA, arriba */
+  text-align: center;   /* alineación del texto */
+  font-size: 14px;   /* tamaño de la letra */
+}
+.card-price {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  margin-top: 4px;   /* espacio por FUERA, arriba */
+  text-align: center;   /* alineación del texto */
+  font-size: 14px;   /* tamaño de la letra */
+  color: var(--mut);   /* color del texto */
+}
+.card:hover .card-name {
+  color: var(--accent);   /* color del texto */
+}
+.empty {
+  text-align: center;   /* alineación del texto */
+  color: var(--mut);   /* color del texto */
+  padding: 60px 0;   /* espacio por DENTRO de la caja */
+}
+.product {
+  padding: 20px clamp(20px,3vw,40px) 100px;   /* espacio por DENTRO de la caja */
+}
+.crumbs {
+  font-size: 11px;   /* tamaño de la letra */
+  color: var(--mut);   /* color del texto */
+}
+.crumbs a {
+  text-decoration: none;   /* subrayado (none = sin) */
+}
+.crumbs a:hover {
+  color: var(--accent);   /* color del texto */
+}
+.crumbs .cur {
+  color: var(--accent);   /* color del texto */
+}
+.pgrid {
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  grid-template-columns: 1fr 1fr;   /* columnas y su ancho */
+  gap: clamp(28px,6vw,96px);   /* espacio entre elementos */
+  max-width: 1100px;   /* ancho máximo */
+  margin: 30px auto 0;   /* espacio por FUERA de la caja */
+  align-items: start;   /* alinea de arriba a abajo */
+}
+.gal-stage {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  width: min(100%,520px);   /* ancho */
+  margin: 0 auto;   /* espacio por FUERA de la caja */
+  aspect-ratio: 3/4;   /* proporción ancho/alto */
+  background: var(--soft);   /* color o fondo */
+  overflow: hidden;   /* lo que se sale de la caja */
+}
+.gslide {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  inset: 0;   /* distancia a los 4 bordes */
+  opacity: 0;   /* transparencia: 0 = invisible */
+  transition: opacity .25s;   /* animación suave al cambiar */
+}
+.gslide.is-on {
+  opacity: 1;   /* transparencia: 0 = invisible */
+}
+.gal-arrow {
+  position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  top: 50%;   /* distancia desde arriba */
+  transform: translateY(-50%);   /* mover, girar o agrandar */
+  width: 34px;   /* ancho */
+  height: 44px;   /* alto */
+  border: 0;   /* borde */
+  background: none;   /* color o fondo */
+  color: #333;   /* color del texto */
+  font-size: 30px;   /* tamaño de la letra */
+  cursor: pointer;   /* forma del mouse */
+  z-index: 2;   /* qué queda encima (número más alto) */
+}
+.gal-p {
+  left: 4px;   /* distancia desde la izquierda */
+}
+.gal-n {
+  right: 4px;   /* distancia desde la derecha */
+}
+.thumbs {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  flex-wrap: wrap;
+  justify-content: center;   /* alinea de izquierda a derecha */
+  gap: 12px;   /* espacio entre elementos */
+  margin-top: 22px;   /* espacio por FUERA, arriba */
+}
+.thumb {
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  width: 54px;   /* ancho */
+  aspect-ratio: 3/4;   /* proporción ancho/alto */
+  padding: 0;   /* espacio por DENTRO de la caja */
+  border: 0;   /* borde */
+  background: var(--soft);   /* color o fondo */
+  overflow: hidden;   /* lo que se sale de la caja */
+  cursor: pointer;   /* forma del mouse */
+  opacity: .7;   /* transparencia: 0 = invisible */
+}
+.thumb.is-cur {
+  opacity: 1;   /* transparencia: 0 = invisible */
+  outline: 2px solid var(--ink);
+}
+.thumb .bar {
+  width: 70%;   /* ancho */
+  height: 30%;   /* alto */
+}
+.ptitle {
+  margin: 0;   /* espacio por FUERA de la caja */
+  font: 400 clamp(28px,3.1vw,38px)/1.18 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.pprice {
+  margin: 18px 0 0;   /* espacio por FUERA de la caja */
+  font: 600 18px "Figtree",sans-serif;   /* letra: grosor, tamaño y tipo */
+  color: var(--mut);   /* color del texto */
+}
+.atc {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  width: 100%;   /* ancho */
+  height: 48px;   /* alto */
+  margin-top: 26px;   /* espacio por FUERA, arriba */
+  border: 1px solid var(--ink);   /* borde */
+  border-radius: 2px;   /* esquinas redondeadas */
+  background: transparent;   /* color o fondo */
+  color: var(--ink);   /* color del texto */
+  font: 500 11px "Figtree",sans-serif;   /* letra: grosor, tamaño y tipo */
+  letter-spacing: .12em;   /* espacio entre letras */
+  text-transform: uppercase;
+  cursor: pointer;   /* forma del mouse */
+}
+.atc:hover {
+  background: var(--btn);   /* color o fondo */
+  color: var(--btnink);   /* color del texto */
+}
+.pdesc {
+  margin: 30px 0 0;   /* espacio por FUERA de la caja */
+  padding-top: 18px;   /* espacio por DENTRO, arriba */
+  border-top: 1px solid var(--line);   /* borde de arriba */
+  font-size: 13px;   /* tamaño de la letra */
+  line-height: 1.8;
+  color: var(--mut);   /* color del texto */
+}
+.ing {
+  margin: 10px 0 0;   /* espacio por FUERA de la caja */
+  padding-left: 18px;
+}
+.cart {
+  padding: 90px 20px 130px;   /* espacio por DENTRO de la caja */
+  text-align: center;   /* alineación del texto */
+}
+.cart h1 {
+  margin: 0 0 26px;   /* espacio por FUERA de la caja */
+  font: 400 clamp(30px,3.4vw,38px)/1.2 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.cart.has-items {
+  padding-top: 60px;   /* espacio por DENTRO, arriba */
+  text-align: left;   /* alineación del texto */
+}
+.cart-full {
+  width: min(760px,100%);   /* ancho */
+  margin: 0 auto;   /* espacio por FUERA de la caja */
+}
+.cart-full h1 {
+  text-align: center;   /* alineación del texto */
+}
+.cart-list {
+  margin: 0;   /* espacio por FUERA de la caja */
+  padding: 0;   /* espacio por DENTRO de la caja */
+  list-style: none;
+  border-top: 1px solid var(--line);   /* borde de arriba */
+}
+.cart-row {
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  grid-template-columns: 76px 1fr auto 78px 24px;   /* columnas y su ancho */
+  gap: 16px;   /* espacio entre elementos */
+  align-items: center;   /* alinea de arriba a abajo */
+  padding: 18px 0;   /* espacio por DENTRO de la caja */
+  border-bottom: 1px solid var(--line);   /* borde de abajo */
+}
+.cart-thumb {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  position: relative;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+  width: 76px;   /* ancho */
+  aspect-ratio: 3/4;   /* proporción ancho/alto */
+  background: var(--soft);   /* color o fondo */
+  overflow: hidden;   /* lo que se sale de la caja */
+}
+.cart-info {
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  gap: 4px;   /* espacio entre elementos */
+  font-size: 14px;   /* tamaño de la letra */
+}
+.cart-info small {
+  color: var(--mut);   /* color del texto */
+  font-size: 12px;   /* tamaño de la letra */
+}
+.qty {
+  display: inline-flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  align-items: center;   /* alinea de arriba a abajo */
+  gap: 12px;   /* espacio entre elementos */
+  border: 1px solid var(--line);   /* borde */
+  padding: 2px 8px;   /* espacio por DENTRO de la caja */
+  font-size: 13px;   /* tamaño de la letra */
+}
+.qty button,.cart-del {
+  border: 0;   /* borde */
+  background: none;   /* color o fondo */
+  color: inherit;   /* color del texto */
+  cursor: pointer;   /* forma del mouse */
+  font-size: 16px;   /* tamaño de la letra */
+  padding: 4px;   /* espacio por DENTRO de la caja */
+}
+.cart-price {
+  text-align: right;   /* alineación del texto */
+  font-weight: 600;   /* grosor de la letra */
+  font-size: 14px;   /* tamaño de la letra */
+}
+.cart-total {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  justify-content: space-between;   /* alinea de izquierda a derecha */
+  margin-top: 22px;   /* espacio por FUERA, arriba */
+}
+.cart-actions {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  align-items: center;   /* alinea de arriba a abajo */
+  justify-content: space-between;   /* alinea de izquierda a derecha */
+  gap: 16px;   /* espacio entre elementos */
+  margin-top: 26px;   /* espacio por FUERA, arriba */
+}
+.link {
+  color: var(--accent);   /* color del texto */
+  font-size: 13px;   /* tamaño de la letra */
+}
+.cart-empty-actions {
+  display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  flex-wrap: wrap;
+  gap: 14px;   /* espacio entre elementos */
+  justify-content: center;   /* alinea de izquierda a derecha */
+  margin-top: 8px;   /* espacio por FUERA, arriba */
+}
+.info {
+  padding: 44px 20px 110px;   /* espacio por DENTRO de la caja */
+}
+.about-card {
+  width: min(612px,100%);   /* ancho */
+  margin: 36px auto 0;   /* espacio por FUERA de la caja */
+  padding: clamp(36px,6vw,60px) clamp(18px,5vw,56px);   /* espacio por DENTRO de la caja */
+  background: var(--soft);   /* color o fondo */
+  text-align: center;   /* alineación del texto */
+}
+.about-card .tag {
+  margin: 0;   /* espacio por FUERA de la caja */
+  font-size: 10px;   /* tamaño de la letra */
+  letter-spacing: .32em;   /* espacio entre letras */
+  color: var(--accent);   /* color del texto */
+}
+.about-card h2 {
+  margin: 30px 0 0;   /* espacio por FUERA de la caja */
+  font: 400 clamp(28px,5vw,40px)/1.25 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.line {
+  display: block;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  width: 36px;   /* ancho */
+  height: 1px;   /* alto */
+  margin: 30px auto 0;   /* espacio por FUERA de la caja */
+  background: var(--accent);   /* color o fondo */
+}
+.quote {
+  margin: 24px 0 0;   /* espacio por FUERA de la caja */
+  font: italic 400 15px/2 "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+  color: var(--mut);   /* color del texto */
+}
+.site-footer {
+  background: var(--soft);   /* color o fondo */
+}
+.foot-main {
+  display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  grid-template-columns: 1fr 1fr;   /* columnas y su ancho */
+  gap: 40px;   /* espacio entre elementos */
+  padding: 56px clamp(20px,5vw,64px) 50px;   /* espacio por DENTRO de la caja */
+}
+.foot-main h3 {
+  margin: 0 0 18px;   /* espacio por FUERA de la caja */
+  font: 400 18px "Noto Serif",Georgia,serif;   /* letra: grosor, tamaño y tipo */
+}
+.foot-main p {
+  margin: 0 0 12px;   /* espacio por FUERA de la caja */
+  font-size: 13px;   /* tamaño de la letra */
+  line-height: 1.7;
+}
+.foot-main .wa-btn {
+  margin-top: 14px;   /* espacio por FUERA, arriba */
+}
+.copy-line {
+  margin: 0;   /* espacio por FUERA de la caja */
+  padding: 0 clamp(20px,5vw,64px) 36px;   /* espacio por DENTRO de la caja */
+  font-size: 11px;   /* tamaño de la letra */
+}
+@media (max-width:960px) {
+  .menu-btn {
+    display: grid;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+    grid-column: 1;   /* en qué columna va */
+    grid-row: 1;
+  }
+  nav {
+    display: none;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+    position: absolute;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+    top: 100%;   /* distancia desde arriba */
+    left: 0;   /* distancia desde la izquierda */
+    right: 0;   /* distancia desde la derecha */
+    height: auto;   /* alto */
+    flex-direction: column;
+    gap: 0;   /* espacio entre elementos */
+    background: var(--bg);   /* color o fondo */
+    border-bottom: 1px solid var(--line);   /* borde de abajo */
+    padding: 6px 20px 14px;   /* espacio por DENTRO de la caja */
+  }
+  nav.open {
+    display: flex;   /* cómo se acomoda: grid = cuadrícula, flex = en fila, none = escondido */
+  }
+  .nav-link {
+    height: auto;   /* alto */
+    padding: 12px 0;   /* espacio por DENTRO de la caja */
+    border: 0;   /* borde */
+  }
+  .has-menu {
+    height: auto;   /* alto */
+  }
+  .dropdown {
+    position: static;   /* absolute = libre dentro de su caja, relative = punto de referencia */
+    opacity: 1;   /* transparencia: 0 = invisible */
+    visibility: visible;
+    border: 0;   /* borde */
+    padding: 0 0 4px 14px;   /* espacio por DENTRO de la caja */
+    min-width: 0;   /* ancho mínimo */
+  }
+  .dropdown a {
+    padding: 0;   /* espacio por DENTRO de la caja */
+  }
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));   /* columnas y su ancho */
+  }
+  .pgrid {
+    grid-template-columns: 1fr;   /* columnas y su ancho */
+  }
+  .foot-main {
+    grid-template-columns: 1fr;   /* columnas y su ancho */
+  }
+}
+@media (max-width:600px) {
+  .cart-row {
+    grid-template-columns: 64px 1fr auto;   /* columnas y su ancho */
+  }
+  .cart-thumb {
+    width: 64px;   /* ancho */
+  }
+  .cart-price {
+    grid-column: 2;   /* en qué columna va */
+    text-align: left;   /* alineación del texto */
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  * {
+    transition: none!important;   /* animación suave al cambiar */
+    animation: none!important;   /* animación que se repite sola */
+  }
+}
 </style>
 </head>
 <body>
+<!-- BARRA DE ARRIBA: aquí cambias el mensaje de envío gratis -->
 <div class="announce">Bienvenido, envio gratis apartir de 4 jabones en adelante  </div>
 
+<!-- MENÚ DE ARRIBA: logo, enlaces y carrito -->
 <header class="site-header">
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
   <a class="logo" href="#/" aria-label="Inicio">Calming Bath</a>
@@ -164,6 +765,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <a class="cart-link" href="#/cart" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
 </header>
 
+<!-- INICIO: video de portada y carrusel (hero-pc.mp4 computadora, hero.mp4 celular) -->
 <div id="home">
   <!-- hero-pc.mp4 (computadora) y hero.mp4 (celular) van sueltos junto a este index.html -->
   <section class="hero" id="heroBox" aria-label="Bienvenida">
@@ -181,6 +783,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   </section>
 </div>
 
+<!-- TIENDA: los jabones los pone el JavaScript solo -->
 <main class="listing" id="products" hidden>
   <h1 class="list-title" id="listTitle">Jabones</h1>
   <div class="sortbar"><label><span class="sr-only">Ordenar por</span>
@@ -189,9 +792,11 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <p class="empty" id="empty" hidden>No se encontraron productos.</p>
 </main>
 
+<!-- PÁGINA DE CADA JABÓN y CARRITO: se llenan solas -->
 <main class="product" id="productView" hidden></main>
 <main class="cart" id="cart" hidden></main>
 
+<!-- SOBRE NOSOTROS: aquí cambias tu historia -->
 <main class="info" id="about" hidden>
   <h1 class="list-title">SOBRE NOSOTROS</h1>
   <section class="about-card">
@@ -202,6 +807,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   </section>
 </main>
 
+<!-- PARTE DE ABAJO: WhatsApp, correo y tienda -->
 <footer class="site-footer">
   <section class="foot-main">
     <div>
@@ -218,13 +824,16 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   <p class="copy-line">© 2026, <a href="#/">calming bath</a></p>
 </footer>
 
+<!-- DE AQUÍ PARA ABAJO ESTÁ EL JAVASCRIPT: lo que hace que la página funcione -->
 <script>
 (function () {
   'use strict';
+  // HERRAMIENTAS PEQUEÑAS: $ busca un elemento, $$ busca varios, esc protege textos, money pone el $
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var money = function (n) { return '$' + (n % 1 ? n.toFixed(2) : n.toFixed(0)); };
+  // Memoria del navegador: guarda el carrito
   var LS = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -236,15 +845,19 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
      hero-pc.mp4 y hero.mp4 van sueltos junto a index.html.
      Para agregar un jabón: pon su foto en la carpeta con CUALQUIER nombre. Sale sola.
      Fotos extra del mismo jabón: nombre.jpeg, nombre-2.jpeg, nombre-3.jpeg (galería). */
+  // Tu WhatsApp, con código de país y sin espacios
   var WHATSAPP = '50374437974';
   var GITHUB_REPO = 'carolvanela7-del/calmingbath';
   var CARPETA_JABONES = 'jabones/', CARPETA_NUEVOS = 'nuevos/', CARPETA_CARRUSEL = 'carrusel/';
+  // Precio de TODOS los jabones
   var PRECIO = 4.5;
+  // Frase que sale en la página de cada jabón
   var DESC = 'Jabón artesanal hecho a mano.';
   /* OPCIONAL: nombre/precio/descripción/aroma propios. Clave = nombre del archivo SIN extensión.
      Todos los jabones llevan aceite de jojoba y vitamina E; aquí solo cambia el aroma.
      Ejemplo: 'jabon de miel': { nombre: 'Miel', precio: 5, desc: 'Suave y con miel.', aroma: 'miel' }
      (Cambia los aromas de abajo por los reales de cada jabón.) */
+  // AROMA DE CADA JABÓN: 'nombre de la foto sin .jpeg': { aroma: '...' }, (es opcional)
   var INFO = {
     'jabon de arroz en forma de hongo': { aroma: 'arroz' },
     'jabon de avena en forma de panal': { aroma: 'avena' },
@@ -255,33 +868,24 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     'jabon de avena hecho en forma de jirasol': { aroma: 'avena' },
     'jabon de concha nacar': { aroma: 'concha nácar' },
     'jabon de miel pura enforma de rosa': { aroma: 'miel' },
-    'jabon de uva': { aroma: 'uva' }
+    'jabon de uva': { aroma: 'uva' },
+    'jabon de sabila en forma de rosa': { aroma: 'sábila' },
+    'jabon de arroz en forma de flor': { aroma: 'arroz' },
+    'jabon de avena en forma de suerte': { aroma: 'avena' },
+    'jabon en forma de panal hecho con avena': { aroma: 'avena' }
   };
 
-  /* ===== TUS FOTOS: escribe aquí el nombre de cada foto, el que tú quieras =====
-     Funciona abriendo el archivo con doble clic. Pones el nombre tal cual lo tiene la foto
-     (con o sin .jpeg/.jpg/.png/.webp; mayúsculas no importan). Para agregar una foto:
-     súbela a la carpeta y agrega una línea aquí. Si la dejas vacía, intenta leer la carpeta
-     (solo funciona publicada o con Live Server). */
-  var MANUAL = {
-    jabones: [
-      'jabon de arroz en forma de hongo .jpeg',
-      'jabon de avena en forma de panal .jpeg',
-      'jabon de avena.jpeg',
-      'jabon de miel.jpeg',
-      'jabon en forma de hongo hecho con avena .jpeg'
-    ],
-    nuevos: [
-      'jabon de arroz en forma de jirasol .jpeg',
-      'jabon de avena hecho en forma de jirasol.jpeg',
-      'jabon de avena.jpeg',
-      'jabon de concha nacar.jpeg',
-      'jabon de miel pura enforma de rosa.jpeg',
-      'jabon de uva .jpeg'
-    ],
+  /* ===== TUS FOTOS =====
+     No hace falta escribir nada: deja las listas vacías y sube las fotos a jabones/, nuevos/ o carrusel/.
+     La página las lee sola (publicada o con Live Server, no con doble clic). */
+  var MANUAL = {   // vacío = la página lee las fotos de cada carpeta sola
+    jabones: [],
+    nuevos: [],
     carrusel: []
   };
+  // Extensiones de foto que se prueban
   var EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+  // Busca el archivo real de una foto escrita a mano
   function resolver(carpeta, n) {
     var cands = [];
     if (IMG_RE.test(n)) { cands.push(n); cands.push(n.replace(/\s+(\.[^.]+)$/, '$1')); }
@@ -291,11 +895,13 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     }, Promise.resolve(null));
   }
 
+  // Colores de relleno mientras cargan las fotos
   var COLORES = ['#c9b8ec', '#f2c96a', '#b8d8c3', '#f0b9b0', '#b58f73'];
   var products = [], ready = false;
   var IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
   var http = /^https?:/.test(location.protocol);
   var ruta = function (carpeta, f) { return carpeta + encodeURIComponent(f); };
+  // slug crea el código del jabón; titulo crea su nombre a partir de la foto
   function slug(f) { return f.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
   function titulo(f) {
     var t = f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -306,11 +912,11 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   /* ===== LEER LAS CARPETAS (cualquier nombre de foto) =====
      1) Publicada (GitHub Pages / Vercel): una sola consulta a GitHub con TODAS las carpetas.
      2) Live Server en tu compu: lee el listado de la carpeta.
-     3) Doble clic (file:///): el navegador NO deja leer carpetas, por eso sale el botón amarillo
-        "Elegir carpeta del proyecto": lo pulsas una vez y la página guarda los nombres de tus fotos.
+     3) Doble clic (file:///): el navegador NO deja leer carpetas.
      Si nada funciona, usa el último listado guardado. */
   var DIAG = {};
   var arbol = null;
+  // Le pregunta a GitHub qué fotos hay en tu repositorio
   function deGithub() {
     if (!arbol) {
       arbol = fetch('https://api.github.com/repos/' + GITHUB_REPO + '/git/trees/HEAD?recursive=1').then(function (r) {
@@ -322,6 +928,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     }
     return arbol;
   }
+  // Lee la carpeta directo (Live Server)
   function deServidor(carpeta) {
     return fetch(carpeta).then(function (r) {
       if (!r.ok) return Promise.reject('el servidor respondió ' + r.status);
@@ -335,6 +942,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       return n.length ? n : Promise.reject('el servidor no muestra listado');
     });
   }
+  // Devuelve las fotos de una carpeta
   function listar(carpeta) {
     var dir = carpeta.replace(/\/$/, ''), clave = 'cb_lista_' + dir;
     var manual = MANUAL[dir];
@@ -375,9 +983,11 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
     });
   }
 
+  // Títulos de las pestañas de la tienda
   var TITLES = { all: 'Jabones', 'new': 'Nuevos' };
   var IMG_STYLE = 'width:100%;height:100%;object-fit:cover;display:block';
 
+  // Prueba si una foto existe
   function probe(src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(src); }; i.onerror = function () { r(null); }; i.src = src; }); }
   function inner(p, i) {
     return p.imgs.length ? '<img src="' + esc(p.imgs[i || 0]) + '" alt="' + esc(p.name) + '" style="' + IMG_STYLE + '">'
@@ -386,6 +996,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   function find(id) { return products.filter(function (p) { return p.id === id; })[0]; }
 
   /* ---------- Hero video ---------- */
+  // Elige el video según sea compu o celular
   var heroBox = $('#heroBox'), hv = $('#heroVideo');
   hv.addEventListener('playing', function () { heroBox.classList.add('has-video'); });
   hv.addEventListener('error', function () { heroBox.classList.remove('has-video'); });
@@ -393,6 +1004,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
 
   /* ---------- Carrusel de fotos ---------- */
+  // El carrusel cambia solo
   var showBox = $('#photoShow'), items = [], cur = 0, timer;
   function goShow(n) { items[cur].classList.remove('is-on'); cur = (n + items.length) % items.length; items[cur].classList.add('is-on'); }
   function restart() { clearInterval(timer); timer = setInterval(function () { goShow(cur + 1); }, 4500); }
@@ -421,19 +1033,23 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   $('.show-next').addEventListener('click', function () { if (items.length) { goShow(cur + 1); restart(); } });
 
   /* ---------- Carrito ---------- */
+  // Carrito: código del jabón y cantidad
   var cart = LS.get('sexygeorges_cart', []);
   function count() { return cart.reduce(function (s, x) { return s + (find(x.id) ? x.qty : 0); }, 0); }
   function total() { return cart.reduce(function (s, x) { var p = find(x.id); return s + (p ? p.price * x.qty : 0); }, 0); }
+  // Guarda el carrito y actualiza el numerito
   function save() {
     LS.set('sexygeorges_cart', cart);
     var c = $('#cartCount'); c.textContent = count(); c.hidden = !count();
     var w = $('#waBtn'); if (w) w.href = waUrl();
   }
+  // Agrega un jabón o le suma 1
   function addToCart(id) {
     var f = cart.filter(function (x) { return x.id === id; })[0];
     if (f) f.qty++; else cart.push({ id: id, qty: 1 });
     save();
   }
+  // Arma el mensaje del pedido para WhatsApp
   function waUrl() {
     var lines = cart.filter(function (x) { return find(x.id); }).map(function (x) {
       var p = find(x.id); return '- ' + x.qty + ' x ' + p.name + ' (' + money(p.price * x.qty) + ')';
@@ -443,6 +1059,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       : 'Hola, quiero hacer un pedido en Calming Bath. ¿Me pueden ayudar?';
     return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
   }
+  // Dibuja el carrito (envío gratis desde 4 jabones)
   function renderCart() {
     var box = $('#cart');
     var shown = cart.filter(function (x) { return find(x.id); });
@@ -463,6 +1080,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       (count() >= 4 ? '<p class="form-msg">Envío gratis aplicado 🎉</p>' : '<p class="form-msg">Agrega ' + (4 - count()) + ' más para envío gratis.</p>') +
       '<div class="cart-actions"><a class="link" href="#/shop/all">Seguir comprando</a><a class="btn" href="' + waUrl() + '" target="_blank" rel="noopener">Ordenar por WhatsApp</a></div></div>';
   }
+  // Botones +, − y quitar
   $('#cart').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var a = b.dataset.a;
@@ -474,6 +1092,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Listado ---------- */
   var filter = 'all';
+  // Dibuja la cuadrícula de jabones y la ordena
   function renderList() {
     $('#listTitle').textContent = TITLES[filter] || 'Jabones';
     var list = products.filter(function (p) { return filter === 'new' ? p.isNew : true; });
@@ -491,6 +1110,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 
   /* ---------- Producto ---------- */
   var gi = 0, cp = null;
+  // Dibuja la página de un jabón; aquí está la lista "Hecho con"
   function renderProduct(id) {
     var p = cp = find(id), box = $('#productView');
     if (!p) { box.innerHTML = '<p class="empty">Producto no encontrado. <a href="#/shop/all">Volver a la tienda</a></p>'; return; }
@@ -509,6 +1129,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       '<div class="pdesc"><b>Hecho con</b><ul class="ing"><li>Aceite de jojoba</li><li>Vitamina E</li>' +
       (p.aroma ? '<li>Aroma: ' + esc(p.aroma) + '</li>' : '') + '</ul></div></div></div>';
   }
+  // Cambia la foto de la galería
   function gallery(n) {
     var s = $$('#productView .gslide'), t = $$('#productView .thumb');
     gi = (n + s.length) % s.length;
@@ -528,11 +1149,13 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   });
 
   /* ---------- Menú ---------- */
+  // Menú del celular (las 3 rayitas)
   var nav = $('#nav'), mb = $('#menuBtn');
   mb.addEventListener('click', function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
 
   /* ---------- Rutas ---------- */
+  // Cambia de "página" dentro del mismo archivo
   var PH = '';
   var V = { home: $('#home'), products: $('#products'), productView: $('#productView'), cart: $('#cart'), about: $('#about') };
   function route() {
@@ -552,6 +1175,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   });
 
   /* ---------- Arranque ---------- */
+  // ARRANQUE: carga las fotos y muestra la página
   function cargarTodo() {
     products = []; ready = false;
     Promise.all([cargar(CARPETA_JABONES, false), cargar(CARPETA_NUEVOS, true)])
