@@ -877,7 +877,7 @@ nav {
 
   /* ===== TUS FOTOS =====
      No hace falta escribir nada: deja las listas vacías y sube las fotos a jabones/, nuevos/ o carrusel/.
-     La página las lee sola (publicada o con Live Server, no con doble clic). */
+     La página las lee sola (con doble clic salen las que ya subiste a GitHub). */
   var MANUAL = {   // vacío = la página lee las fotos de cada carpeta sola
     jabones: [],
     nuevos: [],
@@ -912,7 +912,7 @@ nav {
   /* ===== LEER LAS CARPETAS (cualquier nombre de foto) =====
      1) Publicada (GitHub Pages / Vercel): una sola consulta a GitHub con TODAS las carpetas.
      2) Live Server en tu compu: lee el listado de la carpeta.
-     3) Doble clic (file:///): el navegador NO deja leer carpetas.
+     3) Doble clic (file:///): usa la lista de GitHub (solo salen las fotos que ya subiste con push).
      Si nada funciona, usa el último listado guardado. */
   var DIAG = {};
   var arbol = null;
@@ -947,8 +947,9 @@ nav {
     var dir = carpeta.replace(/\/$/, ''), clave = 'cb_lista_' + dir;
     var manual = MANUAL[dir];
     if (manual && manual.length) return Promise.all(manual.map(function (n) { return resolver(carpeta, n); })).then(function (r) { return ordenar(r.filter(Boolean)); });
-    var fuente = !http ? Promise.reject('abierta con doble clic: pulsa "Elegir carpeta del proyecto"')
-      : deServidor(carpeta).catch(function () {
+    // Con doble clic (file://) no se puede leer la carpeta, así que le pregunta la lista a GitHub
+    var fuente = (http ? deServidor(carpeta) : Promise.reject())
+      .catch(function () {
         return deGithub().then(function (paths) {
           var n = paths.filter(function (p) { return p.indexOf(dir + '/') === 0 && p.indexOf('/', dir.length + 1) < 0 && IMG_RE.test(p); })
             .map(function (p) { return p.slice(dir.length + 1); });
