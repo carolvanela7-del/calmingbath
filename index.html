@@ -94,6 +94,7 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
 .atc{display:block;width:100%;height:48px;margin-top:26px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font:500 11px "Figtree",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .atc:hover{background:var(--btn);color:var(--btnink)}
 .pdesc{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--mut)}
+.ing{margin:10px 0 0;padding-left:18px}
 
 .cart{padding:90px 20px 130px;text-align:center}
 .cart h1{margin:0 0 26px;font:400 clamp(30px,3.4vw,38px)/1.2 "Noto Serif",Georgia,serif}
@@ -240,9 +241,22 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
   var CARPETA_JABONES = 'jabones/', CARPETA_NUEVOS = 'nuevos/', CARPETA_CARRUSEL = 'carrusel/';
   var PRECIO = 4.5;
   var DESC = 'Jabón artesanal hecho a mano.';
-  /* OPCIONAL: nombre/precio/descripción propios. Clave = nombre del archivo SIN extensión.
-     Ejemplo: 'jabon de miel': { nombre: 'Miel', precio: 5, desc: 'Suave y con miel.' } */
-  var INFO = {};
+  /* OPCIONAL: nombre/precio/descripción/aroma propios. Clave = nombre del archivo SIN extensión.
+     Todos los jabones llevan aceite de jojoba y vitamina E; aquí solo cambia el aroma.
+     Ejemplo: 'jabon de miel': { nombre: 'Miel', precio: 5, desc: 'Suave y con miel.', aroma: 'miel' }
+     (Cambia los aromas de abajo por los reales de cada jabón.) */
+  var INFO = {
+    'jabon de arroz en forma de hongo': { aroma: 'arroz' },
+    'jabon de avena en forma de panal': { aroma: 'avena' },
+    'jabon de avena': { aroma: 'avena' },
+    'jabon de miel': { aroma: 'miel' },
+    'jabon en forma de hongo hecho con avena': { aroma: 'avena' },
+    'jabon de arroz en forma de jirasol': { aroma: 'arroz' },
+    'jabon de avena hecho en forma de jirasol': { aroma: 'avena' },
+    'jabon de concha nacar': { aroma: 'concha nácar' },
+    'jabon de miel pura enforma de rosa': { aroma: 'miel' },
+    'jabon de uva': { aroma: 'uva' }
+  };
 
   /* ===== TUS FOTOS: escribe aquí el nombre de cada foto, el que tú quieras =====
      Funciona abriendo el archivo con doble clic. Pones el nombre tal cual lo tiene la foto
@@ -349,12 +363,12 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
         var m = base(f).match(/^(.*)-([2-9])$/);
         return !(m && bases.indexOf(m[1]) > -1);
       }).forEach(function (f) {
-        var b = base(f), info = INFO[b] || {};
+        var b = base(f), info = INFO[b] || INFO[b.trim()] || {};
         var extras = nombres.filter(function (g) { return /^.+-[2-9]$/.test(base(g)) && base(g).replace(/-[2-9]$/, '') === b; });
         products.push({
           id: (nuevo ? 'n-' : 'j-') + slug(f), name: info.nombre || titulo(f), price: info.precio != null ? info.precio : PRECIO,
           color: info.color || COLORES[products.length % COLORES.length], cat: nuevo ? 'nuevos' : 'jabones', isNew: nuevo,
-          desc: info.desc || DESC, order: products.length,
+          desc: info.desc || DESC, aroma: info.aroma || '', order: products.length,
           imgs: [f].concat(extras).map(function (x) { return ruta(carpeta, x); })
         });
       });
@@ -491,7 +505,9 @@ nav{grid-column:1;grid-row:1;display:flex;gap:clamp(16px,2.4vw,36px);height:100%
       (many ? '<button type="button" class="gal-arrow gal-p" data-a="prev" aria-label="Anterior">&#8249;</button><button type="button" class="gal-arrow gal-n" data-a="next" aria-label="Siguiente">&#8250;</button>' : '') +
       '</div>' + (many ? '<div class="thumbs">' + thumbs + '</div>' : '') + '</div>' +
       '<div><h1 class="ptitle">' + esc(p.name) + '</h1><p class="pprice">' + money(p.price) + '</p>' +
-      '<button type="button" class="atc" data-a="add">Agregar al carrito</button><p class="pdesc">' + esc(p.desc) + '</p></div></div>';
+      '<button type="button" class="atc" data-a="add">Agregar al carrito</button><p class="pdesc">' + esc(p.desc) + '</p>' +
+      '<div class="pdesc"><b>Hecho con</b><ul class="ing"><li>Aceite de jojoba</li><li>Vitamina E</li>' +
+      (p.aroma ? '<li>Aroma: ' + esc(p.aroma) + '</li>' : '') + '</ul></div></div></div>';
   }
   function gallery(n) {
     var s = $$('#productView .gslide'), t = $$('#productView .thumb');
