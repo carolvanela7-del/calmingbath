@@ -858,21 +858,24 @@ nav {
      Ejemplo: 'jabon de miel': { nombre: 'Miel', precio: 5, desc: 'Suave y con miel.', aroma: 'miel' }
      (Cambia los aromas de abajo por los reales de cada jabón.) */
   // AROMA DE CADA JABÓN: 'nombre de la foto sin .jpeg': { aroma: '...' }, (es opcional)
-  var INFO = {
-    'jabon de arroz en forma de hongo': { aroma: 'belleza rosa' },
-    'jabon de avena en forma de panal': { aroma: 'belleza rosa' },
-    'jabon de avena': { aroma: 'relajante piña colada' },
-    'jabon de miel': { aroma: 'belleza rosa, relajante' },
-    'jabon en forma de hongo hecho con avena': { aroma: 'piña colada' },
-    'jabon de arroz en forma de jirasol': { aroma: 'relajante,piña colada' },
-    'jabon de avena hecho en forma de jirasol': { aroma: 'relajante piña colada' },
-    'jabon de concha nacar': { aroma: 'concha nácar' },
-    'jabon de miel pura enforma de rosa': { aroma: 'miel' },
-    'jabon de uva': { aroma: 'uva' },
-    'jabon de sabila en forma de rosa': { aroma: 'sábila' },
-    'jabon de arroz en forma de flor': { aroma: 'relajante, beleza rosa' },
-    'jabon de avena en forma de suerte': { aroma: 'relajante, beleza rosa' },
-    'jabon en forma de panal hecho con avena': { aroma: 'relajante, belleza rosa' }
+  var INFO = {   // CAMBIA AQUÍ EL PRECIO DE CADA JABÓN
+    // CARPETA jabones/
+    'jabon de arroz en forma de flor': { precio: 5.5, aroma: 'relajante, beleza rosa' },
+    'jabon de arroz en forma de hongo': { precio: 7.5, aroma: 'belleza rosa' },
+    'jabon de avena en forma de panal': { precio: 5.5, aroma: 'belleza rosa' },
+    'jabon de avena en forma de suerte': { precio: 7.5, aroma: 'relajante, beleza rosa' },
+    'jabon en forma de panal hecho con avena': { precio: 5.5, aroma: 'relajante, belleza rosa' },
+    // CARPETA nuevos/
+    'jabon de avena': { precio: 5.5, aroma: 'relajante piña colada' },
+    'jabon de avena hecho en forma de jirasol': { precio: 5.5, aroma: 'relajante piña colada' },
+    'jabon de concha nacar': { precio: 4.5, aroma: 'concha nácar' },
+    'jabon de miel pura enforma de rosa': { precio: 5.5, aroma: 'miel' },
+    'jabon de sabila en forma de rosa': { precio: 4.5, aroma: 'sábila' },
+    'jabon de uva': { precio: 8.5, aroma: 'uva' },
+    // SIN FOTO todavía (no salen en la página)
+    'jabon de miel': { precio: 4.5, aroma: 'belleza rosa, relajante' },
+    'jabon en forma de hongo hecho con avena': { precio: 4.5, aroma: 'piña colada' },
+    'jabon de arroz en forma de jirasol': { precio: 4.5, aroma: 'relajante,piña colada' }
   };
 
   /* ===== TUS FOTOS =====
